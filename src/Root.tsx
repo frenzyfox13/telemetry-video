@@ -1,10 +1,78 @@
+/**
+ * src/Root.tsx
+ * ============
+ * Central registry of all Remotion HUD compositions.
+ * Currently wired:
+ *   - `FaceAudioHUD` (preset: `face-audio`)
+ *
+ * Planned next:
+ *   - `SportsHUD` (preset: `sports`)
+ *   - `GazeHUD` (preset: `gaze`)
+ *
+ * Dimensions, fps, and duration automatically adapt to the active video
+ * reported inside `src/data/telemetry.json`.
+ */
+
 import "./index.css";
-import { MyComposition } from "./Composition";
+import React from "react";
+import { Composition } from "remotion";
+import type { CuesData, GazeTelemetryData, TelemetryData } from "./components/TelemetryTypes";
+import cuesRaw from "./data/cues.json";
+import telemetryRaw from "./data/telemetry.json";
+import { FaceAudioHUD } from "./templates/FaceAudioHUD";
+import { GazeHUD } from "./templates/GazeHUD";
+import { SportsHUD, type SportsTelemetryData } from "./templates/SportsHUD";
+
+const cues = cuesRaw as CuesData;
+const rawPreset = (telemetryRaw as { preset?: string }).preset;
+const faceAudioTelemetry = telemetryRaw as unknown as TelemetryData;
+const gazeTelemetry = telemetryRaw as unknown as GazeTelemetryData;
+const sportsTelemetry = telemetryRaw as unknown as SportsTelemetryData;
+
+const defaultWidth = Math.max(320, Math.round(faceAudioTelemetry.meta?.width || 1280));
+const defaultHeight = Math.max(240, Math.round(faceAudioTelemetry.meta?.height || 720));
+const defaultFps = Math.max(1, Math.round(faceAudioTelemetry.meta?.fps || 30));
+const defaultDuration = Math.max(1, Math.round(faceAudioTelemetry.meta?.frameCount || 60));
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
-      <MyComposition />
+      <Composition
+        id="FaceAudioHUD"
+        component={FaceAudioHUD}
+        durationInFrames={defaultDuration}
+        fps={defaultFps}
+        width={defaultWidth}
+        height={defaultHeight}
+        defaultProps={{
+          telemetry: faceAudioTelemetry,
+          cues,
+        }}
+      />
+      <Composition
+        id="GazeHUD"
+        component={GazeHUD}
+        durationInFrames={rawPreset === "gaze" ? defaultDuration : 60}
+        fps={defaultFps}
+        width={1080}
+        height={960}
+        defaultProps={{
+          telemetry: gazeTelemetry,
+          cues,
+        }}
+      />
+      <Composition
+        id="SportsHUD"
+        component={SportsHUD}
+        durationInFrames={rawPreset === "sports" ? defaultDuration : 60}
+        fps={defaultFps}
+        width={defaultWidth}
+        height={defaultHeight}
+        defaultProps={{
+          telemetry: sportsTelemetry,
+          cues,
+        }}
+      />
     </>
   );
 };

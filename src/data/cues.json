@@ -1,0 +1,19 @@
+{
+  "preset": "gaze",
+  "title": "GAZE & FOCUS STUDY",
+  "badgeLabel": "3.0x EYE ZOOM",
+  "accentColor": "#2563EB",
+  "sourceLabel": "",
+  "segments": [
+    {
+      "startSec": 0.0,
+      "endSec": 4.8,
+      "label": "1x"
+    },
+    {
+      "startSec": 4.8,
+      "endSec": 9.6,
+      "label": "\u2153x"
+    }
+  ]
+}
