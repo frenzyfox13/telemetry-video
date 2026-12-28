@@ -37,6 +37,8 @@ export interface CardGridItem {
   icon?: string;
   stars?: string;
   repo?: string;
+  /** Optional per-card terminal command; falls back to the row's `installCommand` when omitted */
+  installCommand?: string;
 }
 
 export interface CardGridData {
@@ -153,22 +155,12 @@ export const CardGridShowcase: React.FC<CardGridShowcaseProps> = ({ data }) => {
           </p>
         </div>
 
-        <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", gap: 6 }}>
-          <div
-            style={{
-              padding: "6px 14px",
-              borderRadius: 999,
-              backgroundColor: "#FFFFFF",
-              border: "1px solid #E2E8F0",
-              color: "#0F172A",
-              fontSize: 13,
-              fontWeight: 700,
-              boxShadow: "0 2px 8px rgba(15, 23, 42, 0.04)",
-            }}
-          >
-            {data.handle || "@mujebolnedo"}
-          </div>
-          <Watermark label="X @mujebolnedo" variant="light" style={{ fontSize: 12 }} />
+        <div style={{ display: "flex", alignItems: "center", paddingTop: 4 }}>
+          <Watermark
+            label={data.handle ? `X ${data.handle}` : "X @mujebolnedo"}
+            variant="light"
+            style={{ fontSize: 13 }}
+          />
         </div>
       </div>
 
@@ -366,7 +358,7 @@ export const CardGridShowcase: React.FC<CardGridShowcaseProps> = ({ data }) => {
         <div style={{ display: "flex", alignItems: "center", gap: 12, overflow: "hidden" }}>
           <span style={{ color: accentColor, fontSize: 15, fontWeight: 700 }}>$</span>
           <span style={{ color: "#F8FAFC", fontSize: 14, fontWeight: 600, whiteSpace: "nowrap" }}>
-            {activeRow?.installCommand ?? "npx create-video@latest --skills"}
+            {activeCard?.installCommand || activeRow?.installCommand || "npx create-video@latest --skills"}
           </span>
           {activeCard?.repo ? (
             <span style={{ color: "#94A3B8", fontSize: 12.5, whiteSpace: "nowrap" }}>
