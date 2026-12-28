@@ -29,6 +29,7 @@ import { AbsoluteFill, OffthreadVideo, staticFile, useCurrentFrame, useVideoConf
 import { FilmstripScrubber } from "../components/FilmstripScrubber";
 import { LineChart } from "../components/LineChart";
 import type { CuesData, GazeTelemetryData } from "../components/TelemetryTypes";
+import { Watermark } from "../components/Watermark";
 
 type GazeHUDProps = {
   telemetry: GazeTelemetryData;
@@ -331,6 +332,12 @@ export const GazeHUD: React.FC<GazeHUDProps> = ({ telemetry, cues }) => {
         currentSec={playheadSec}
         accentColor="#2563EB"
         height={46}
+      />
+
+      {/* Subtle light-mode watermark tucked below the scrubber without overlapping anything */}
+      <Watermark
+        variant="light"
+        style={{ position: "absolute", right: 28, bottom: 6 }}
       />
     </AbsoluteFill>
   );

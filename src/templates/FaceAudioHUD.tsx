@@ -25,6 +25,7 @@ import { CornerReticle, MouthReticle } from "../components/Reticle";
 import { SpectrogramPanel } from "../components/SpectrogramPanel";
 import type { CuesData, TelemetryData } from "../components/TelemetryTypes";
 import { TypewriterCaption } from "../components/TypewriterCaption";
+import { Watermark } from "../components/Watermark";
 
 type FaceAudioHUDProps = {
   telemetry: TelemetryData;
@@ -219,6 +220,12 @@ export const FaceAudioHUD: React.FC<FaceAudioHUDProps> = ({ telemetry, cues }) =
           accentColor={accentColor}
         />
       </div>
+
+      {/* Subtle creator watermark tucked cleanly in bottom-right corner */}
+      <Watermark
+        variant="dark"
+        style={{ position: "absolute", right: 48, bottom: 16 }}
+      />
     </AbsoluteFill>
   );
 };

@@ -85,6 +85,8 @@ export interface CuesData {
   sourceLabel?: string;
   subtitles?: SubtitleCue[];
   headline?: string;
+  /** Optional timestamped headline beats for SportsHUD */
+  headlines?: SubtitleCue[];
 }
 
 /* -------------------------------------------------------------------------- */

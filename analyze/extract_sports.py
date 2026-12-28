@@ -6,19 +6,17 @@ Local CPU telemetry extractor for the `sports` preset (frame-by-frame action bre
 Uses:
   - MediaPipe Tasks API (`PoseLandmarker` lite model, auto-downloaded once into
     `analyze/models/pose_landmarker_lite.task` so future runs stay fully local).
-  - OpenCV to read frames and build optional slow-motion + 1x replay timeline.
+  - OpenCV to read frames (downscaled internally to 960px wide for fast CPU pose
+    tracking while the Remotion playback video stays full crisp resolution).
 
-What it writes to `src/data/telemetry.json`:
-  - `meta`: width, height, fps, durationSec, frameCount, public `videoSrc`
-  - `segments`: phase pill labels (`FRAME BY FRAME` -> `REPLAY | 1x`)
-  - `frames`: per-frame athlete bounding box (for corner brackets), key joint
-    callout point, recent motion arc trail points, and normalized velocity (0..1)
-    for the 4 waveform commentary tracks.
-  - Linear interpolation fills any brief frames where PoseLandmarker loses lock.
+Key design details:
+  - Tracks body landmarks and bounding box (for corner brackets), key joint
+    callout point, recent motion arc trail points, and normalized velocity (0..1).
+  - Marks `poseDetected=True/False` honestly on every frame so `SportsHUD.tsx`
+    gracefully hides brackets during wide/scoped shots instead of floating boxes.
 
 Where to customize:
-  - Change `TRACK_JOINT_IDX` (default `16` = right wrist) to follow another joint
-    (e.g. `15` left wrist, `28` right ankle, `27` left ankle).
+  - Change `TRACK_JOINT_IDX` (default `16` = right wrist) to follow another joint.
   - Adjust `ARC_TRAIL_LENGTH` to make motion trails longer or shorter.
 """
 
@@ -47,15 +45,12 @@ POSE_MODEL_URL = (
 )
 
 # MediaPipe Pose landmark indices
-NOSE = 0
 LEFT_SHOULDER, RIGHT_SHOULDER = 11, 12
 LEFT_WRIST, RIGHT_WRIST = 15, 16
-LEFT_HIP, RIGHT_HIP = 23, 24
-LEFT_KNEE, RIGHT_KNEE = 25, 26
-LEFT_ANKLE, RIGHT_ANKLE = 27, 28
 
 TRACK_JOINT_IDX = RIGHT_WRIST
 ARC_TRAIL_LENGTH = 16
+DETECT_WIDTH = 960  # Internal resize for fast CPU pose inference (normalized coords stay exact)
 
 
 def _ensure_pose_model() -> Path:
@@ -69,32 +64,17 @@ def _ensure_pose_model() -> Path:
     return target
 
 
-def _interpolate_missing(values: List[Optional[Tuple[float, float]]]) -> List[Tuple[float, float]]:
-    """Fill missing `(x, y)` keypoints smoothly by linear interpolation between valid frames."""
-    n = len(values)
-    valid_idxs = [i for i, v in enumerate(values) if v is not None]
-    if not valid_idxs:
-        return [(0.5, 0.5)] * n
-
-    result: List[Tuple[float, float]] = [(0.5, 0.5)] * n
-    for i in range(n):
-        if values[i] is not None:
-            result[i] = values[i]  # type: ignore[assignment]
-            continue
-
-        prev_idx = next((k for k in reversed(valid_idxs) if k < i), None)
-        next_idx = next((k for k in valid_idxs if k > i), None)
-
-        if prev_idx is None:
-            result[i] = values[next_idx]  # type: ignore[assignment]
-        elif next_idx is None:
-            result[i] = values[prev_idx]  # type: ignore[assignment]
-        else:
-            t = (i - prev_idx) / max(1, next_idx - prev_idx)
-            px, py = values[prev_idx]  # type: ignore[misc]
-            nx, ny = values[next_idx]  # type: ignore[misc]
-            result[i] = (px + (nx - px) * t, py + (ny - py) * t)
-    return result
+def _ema_smooth(values: List[float], window: int = 5) -> List[float]:
+    if not values or window <= 1:
+        return values
+    alpha = 2.0 / (window + 1.0)
+    out = [round(values[0], 4)]
+    prev = values[0]
+    for v in values[1:]:
+        curr = alpha * v + (1.0 - alpha) * prev
+        out.append(round(curr, 4))
+        prev = curr
+    return out
 
 
 def extract_sports(video_path: Path, video_src: str) -> Dict[str, Any]:
@@ -118,9 +98,7 @@ def extract_sports(video_path: Path, video_src: str) -> Dict[str, Any]:
         raise RuntimeError(f"OpenCV could not open video: {video_path}")
 
     fps = float(meta["fps"])
-    raw_joints: List[Optional[Tuple[float, float]]] = []
-    raw_boxes: List[Optional[Dict[str, float]]] = []
-    detected_flags: List[bool] = []
+    raw_frames_data: List[Dict[str, Any]] = []
 
     with mp_vision.PoseLandmarker.create_from_options(options) as detector:
         frame_idx = 0
@@ -129,7 +107,14 @@ def extract_sports(video_path: Path, video_src: str) -> Dict[str, Any]:
             if not ok:
                 break
 
-            rgb_frame = cv2.cvtColor(bgr_frame, cv2.COLOR_BGR2RGB)
+            h, w = bgr_frame.shape[:2]
+            if w > DETECT_WIDTH:
+                new_h = max(2, int(round(h * (DETECT_WIDTH / w))))
+                small = cv2.resize(bgr_frame, (DETECT_WIDTH, new_h), interpolation=cv2.INTER_AREA)
+            else:
+                small = bgr_frame
+
+            rgb_frame = cv2.cvtColor(small, cv2.COLOR_BGR2RGB)
             mp_image = mp.Image(image_format=mp.ImageFormat.SRGB, data=rgb_frame)
             timestamp_ms = int(round((frame_idx / fps) * 1000.0))
             result = detector.detect_for_video(mp_image, timestamp_ms)
@@ -137,58 +122,64 @@ def extract_sports(video_path: Path, video_src: str) -> Dict[str, Any]:
             if result.pose_landmarks:
                 lms = result.pose_landmarks[0]
                 key = lms[TRACK_JOINT_IDX]
-                raw_joints.append((float(key.x), float(key.y)))
-
-                xs = [p.x for p in lms if p.visibility > 0.25] or [p.x for p in lms]
-                ys = [p.y for p in lms if p.visibility > 0.25] or [p.y for p in lms]
-                x1 = max(0.02, min(xs) - 0.04)
-                y1 = max(0.02, min(ys) - 0.05)
-                x2 = min(0.98, max(xs) + 0.04)
-                y2 = min(0.98, max(ys) + 0.05)
-                raw_boxes.append({"x": round(x1, 4), "y": round(y1, 4), "w": round(x2 - x1, 4), "h": round(y2 - y1, 4)})
-                detected_flags.append(True)
+                xs = [p.x for p in lms if p.visibility > 0.35] or [p.x for p in lms]
+                ys = [p.y for p in lms if p.visibility > 0.35] or [p.y for p in lms]
+                x1 = max(0.02, min(xs) - 0.03)
+                y1 = max(0.02, min(ys) - 0.04)
+                x2 = min(0.98, max(xs) + 0.03)
+                y2 = min(0.98, max(ys) + 0.04)
+                box = {"x": round(x1, 4), "y": round(y1, 4), "w": round(x2 - x1, 4), "h": round(y2 - y1, 4)}
+                raw_frames_data.append(
+                    {
+                        "poseDetected": True,
+                        "box": box,
+                        "cx": float(key.x),
+                        "cy": float(key.y),
+                    }
+                )
             else:
-                raw_joints.append(None)
-                raw_boxes.append(None)
-                detected_flags.append(False)
+                prev = raw_frames_data[-1] if raw_frames_data else None
+                raw_frames_data.append(
+                    {
+                        "poseDetected": False,
+                        "box": prev["box"] if prev else {"x": 0.25, "y": 0.16, "w": 0.25, "h": 0.65},
+                        "cx": prev["cx"] if prev else 0.5,
+                        "cy": prev["cy"] if prev else 0.45,
+                    }
+                )
 
             frame_idx += 1
 
     cap.release()
 
-    total_frames = max(1, len(raw_joints))
-    interp_joints = _interpolate_missing(raw_joints)
+    total_frames = max(1, len(raw_frames_data))
+    smooth_cx = _ema_smooth([d["cx"] for d in raw_frames_data], 5)
+    smooth_cy = _ema_smooth([d["cy"] for d in raw_frames_data], 5)
 
-    # Hold nearest box if momentarily dropped
-    last_box = {"x": 0.28, "y": 0.14, "w": 0.44, "h": 0.72}
-    boxes: List[Dict[str, float]] = []
-    for b in raw_boxes:
-        if b is not None:
-            last_box = b
-        boxes.append(last_box)
-
-    # Compute normalized velocity magnitude (0..1) from frame-to-frame joint movement
     raw_vel: List[float] = [0.0]
     for i in range(1, total_frames):
-        dx = interp_joints[i][0] - interp_joints[i - 1][0]
-        dy = interp_joints[i][1] - interp_joints[i - 1][1]
-        raw_vel.append(math.hypot(dx, dy) * fps)
+        if raw_frames_data[i]["poseDetected"] and raw_frames_data[i - 1]["poseDetected"]:
+            raw_vel.append(math.hypot(smooth_cx[i] - smooth_cx[i - 1], smooth_cy[i] - smooth_cy[i - 1]) * fps)
+        else:
+            raw_vel.append(0.18)
     peak_vel = max(max(raw_vel), 1e-4)
 
     frames: List[Dict[str, Any]] = []
     for idx in range(total_frames):
-        trail_start = max(0, idx - ARC_TRAIL_LENGTH + 1)
-        trail = [
-            {"x": round(interp_joints[j][0], 4), "y": round(interp_joints[j][1], 4)}
-            for j in range(trail_start, idx + 1)
-        ]
+        trail: List[Dict[str, float]] = []
+        if raw_frames_data[idx]["poseDetected"]:
+            start = max(0, idx - ARC_TRAIL_LENGTH + 1)
+            for j in range(start, idx + 1):
+                if raw_frames_data[j]["poseDetected"]:
+                    trail.append({"x": round(smooth_cx[j], 4), "y": round(smooth_cy[j], 4)})
+
         frames.append(
             {
                 "frame": idx,
                 "timeSec": round(idx / fps, 3),
-                "poseDetected": detected_flags[idx],
-                "box": boxes[idx],
-                "callout": {"x": round(interp_joints[idx][0], 4), "y": round(interp_joints[idx][1], 4)},
+                "poseDetected": raw_frames_data[idx]["poseDetected"],
+                "box": raw_frames_data[idx]["box"],
+                "callout": {"x": round(smooth_cx[idx], 4), "y": round(smooth_cy[idx], 4)},
                 "trail": trail,
                 "velocity": round(float(np.clip(raw_vel[idx] / peak_vel, 0.0, 1.0)), 3),
             }
@@ -198,13 +189,15 @@ def extract_sports(video_path: Path, video_src: str) -> Dict[str, Any]:
     meta["frameCount"] = total_frames
     meta["durationSec"] = duration_sec
 
-    mid_sec = round(duration_sec * 0.5, 2)
+    t1 = round(duration_sec * 0.25, 2)
+    t2 = round(duration_sec * 0.72, 2)
     segments = [
-        {"startSec": 0.0, "endSec": mid_sec, "label": "FRAME BY FRAME"},
-        {"startSec": mid_sec, "endSec": duration_sec, "label": "REPLAY | 1x"},
+        {"startSec": 0.0, "endSec": t1, "label": "FRAME BY FRAME"},
+        {"startSec": t1, "endSec": t2, "label": "OVERWATCH | LIVE"},
+        {"startSec": t2, "endSec": duration_sec, "label": "REPLAY | 1x"},
     ]
 
-    tracked = sum(1 for d in detected_flags if d)
+    tracked = sum(1 for d in raw_frames_data if d["poseDetected"])
     return {
         "preset": "sports",
         "meta": meta,
@@ -216,4 +209,3 @@ def extract_sports(video_path: Path, video_src: str) -> Dict[str, Any]:
             "trackingCoveragePct": round((tracked / total_frames) * 100.0, 1),
         },
     }
-
