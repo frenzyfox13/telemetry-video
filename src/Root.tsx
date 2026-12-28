@@ -17,13 +17,20 @@ import "./index.css";
 import React from "react";
 import { Composition } from "remotion";
 import type { CuesData, GazeTelemetryData, TelemetryData } from "./components/TelemetryTypes";
+import cardGridRaw from "./data/card_grid.json";
 import cuesRaw from "./data/cues.json";
 import telemetryRaw from "./data/telemetry.json";
+import { CardGridShowcase, type CardGridData } from "./templates/CardGridShowcase";
 import { FaceAudioHUD } from "./templates/FaceAudioHUD";
 import { GazeHUD } from "./templates/GazeHUD";
 import { SportsHUD, type SportsTelemetryData } from "./templates/SportsHUD";
 
 const cues = cuesRaw as CuesData;
+const cardGridData = cardGridRaw as CardGridData;
+const cardGridDuration = Math.max(
+  30,
+  (cardGridData.cards?.length || 12) * Math.max(12, cardGridData.framesPerCard ?? 30)
+);
 const rawPreset = (telemetryRaw as { preset?: string }).preset;
 const faceAudioTelemetry = telemetryRaw as unknown as TelemetryData;
 const gazeTelemetry = telemetryRaw as unknown as GazeTelemetryData;
@@ -71,6 +78,17 @@ export const RemotionRoot: React.FC = () => {
         defaultProps={{
           telemetry: sportsTelemetry,
           cues,
+        }}
+      />
+      <Composition
+        id="CardGridShowcase"
+        component={CardGridShowcase}
+        durationInFrames={cardGridDuration}
+        fps={30}
+        width={1280}
+        height={720}
+        defaultProps={{
+          data: cardGridData,
         }}
       />
     </>

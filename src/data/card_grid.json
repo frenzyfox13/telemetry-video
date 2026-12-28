@@ -1,0 +1,147 @@
+{
+  "title": "12 Essential AI Skills & GitHub Repos",
+  "subtitle": "Handpicked tools for video, automation, and crisp interface craft",
+  "handle": "@mujebolnedo",
+  "framesPerCard": 30,
+  "bgAudio": "",
+  "rows": [
+    {
+      "label": "VIDEO & MEDIA",
+      "accentColor": "#2563EB",
+      "installCommand": "npx create-video@latest --skills"
+    },
+    {
+      "label": "AGENT FLOWS",
+      "accentColor": "#7C3AED",
+      "installCommand": "npx skills add remotion-dev/skills"
+    },
+    {
+      "label": "UI & DESIGN",
+      "accentColor": "#059669",
+      "installCommand": "npx shadcn@latest init"
+    }
+  ],
+  "cards": [
+    {
+      "id": "remotion",
+      "row": 0,
+      "name": "Remotion",
+      "tagline": "Programmatic React videos rendered frame by frame.",
+      "promptExample": "Make a 15s product launch reel",
+      "icon": "film",
+      "stars": "23k",
+      "repo": "remotion-dev/remotion"
+    },
+    {
+      "id": "mediapipe",
+      "row": 0,
+      "name": "MediaPipe",
+      "tagline": "Lightweight face, iris, hand, and pose tracking on CPU.",
+      "promptExample": "Track gaze and blink stability",
+      "icon": "eye",
+      "stars": "29k",
+      "repo": "google-ai-edge/mediapipe"
+    },
+    {
+      "id": "ffmpeg",
+      "row": 0,
+      "name": "FFmpeg",
+      "tagline": "Fast trimming, slow-motion, audio muxing, and encoding.",
+      "promptExample": "Trim 0:15 to 0:32 with AAC audio",
+      "icon": "wave",
+      "stars": "47k",
+      "repo": "FFmpeg/FFmpeg"
+    },
+    {
+      "id": "librosa",
+      "row": 0,
+      "name": "Librosa",
+      "tagline": "Vocal pitch detection and mel spectrograms in Python.",
+      "promptExample": "Plot pitch curve and breath pauses",
+      "icon": "mic",
+      "stars": "7.5k",
+      "repo": "librosa/librosa"
+    },
+    {
+      "id": "supervision",
+      "row": 1,
+      "name": "Supervision",
+      "tagline": "Clean detection helpers, trackers, and annotators.",
+      "promptExample": "Follow player arcs with ByteTrack",
+      "icon": "compass",
+      "stars": "26k",
+      "repo": "roboflow/supervision"
+    },
+    {
+      "id": "playwright",
+      "row": 1,
+      "name": "Playwright",
+      "tagline": "Reliable browser checks, clicks, and visual snapshots.",
+      "promptExample": "Verify mobile layout at 390px",
+      "icon": "globe",
+      "stars": "70k",
+      "repo": "microsoft/playwright"
+    },
+    {
+      "id": "context7",
+      "row": 1,
+      "name": "Context7",
+      "tagline": "Fresh library docs pulled straight into your prompt.",
+      "promptExample": "Use latest Tailwind v4 config syntax",
+      "icon": "book",
+      "stars": "18k",
+      "repo": "upstash/context7"
+    },
+    {
+      "id": "opencv",
+      "row": 1,
+      "name": "OpenCV",
+      "tagline": "Frame cropping, zoomed eye details, and motion math.",
+      "promptExample": "Build a 3.0x smoothed eye crop",
+      "icon": "target",
+      "stars": "81k",
+      "repo": "opencv/opencv"
+    },
+    {
+      "id": "shadcn",
+      "row": 2,
+      "name": "shadcn/ui",
+      "tagline": "Accessible, customizable components you actually own.",
+      "promptExample": "Add a clean card grid dashboard",
+      "icon": "grid",
+      "stars": "83k",
+      "repo": "shadcn-ui/ui"
+    },
+    {
+      "id": "tailwind",
+      "row": 2,
+      "name": "Tailwind CSS",
+      "tagline": "Utility-first styling for fast, balanced editorial UI.",
+      "promptExample": "Soft #F8FAFC frame with crisp borders",
+      "icon": "sparkles",
+      "stars": "86k",
+      "repo": "tailwindlabs/tailwindcss"
+    },
+    {
+      "id": "lucide",
+      "row": 2,
+      "name": "Lucide Icons",
+      "tagline": "Crisp, consistent stroke icons for every card badge.",
+      "promptExample": "Pair each repo with a minimal icon",
+      "icon": "layers",
+      "stars": "14k",
+      "repo": "lucide-icons/lucide"
+    },
+    {
+      "id": "framer",
+      "row": 2,
+      "name": "Motion",
+      "tagline": "Tactile spring curves that make layouts feel alive.",
+      "promptExample": "Spring active card forward cleanly",
+      "icon": "bolt",
+      "stars": "27k",
+      "repo": "motiondivision/motion"
+    }
+  ]
+}
+
