@@ -48,8 +48,20 @@ npm run dev
 | Preset | Folder | Composition ID | Status | What it tracks |
 | :--- | :--- | :--- | :--- | :--- |
 | `face-audio` | `input/face-audio/` | `FaceAudioHUD` | Ready | Eye openness %, mouth openness %, hand-to-mouth distance, pitch (Hz), mel spectrogram, circular mouth reticle, typewriter subtitles |
-| `gaze` | `input/gaze/` | `GazeHUD` | Ready | Iris/eye landmarks (`--subject left\|right\|auto`), `3.0x` zoomed eye crop, `1x` / `Rewind` / `1/3x` pills, simulated sightline ray SVG, Horizontal/Vertical eye movement chart, filmstrip thumbnail scrubber |
-| `sports` | `input/sports/` | `SportsHUD` | Planned | Pose/body tracking, phase pill, live frame counter, corner reticles, arc trails, slow-mo + 1x replay, bottom headline + 4 waveform commentary tracks |
+| `gaze` | `input/gaze/` | `GazeHUD` | Ready | Iris/eye landmarks (`--subject left\|right\|auto`), `3.0x` zoomed eye crop, `1x` / `Rewind` / `⅓x` pills, real eye+head sightline ray, Horizontal/Vertical eye movement chart, true-rewind filmstrip scrubber |
+| `sports` | `input/sports/` | `SportsHUD` | Ready | Pose/body tracking, phase pills, live timer & frame counter, corner brackets, arc trails, timestamped headline beats + 4 animated waveform commentary tracks |
+| `card-grid` | `src/data/card_grid.json` | `CardGridShowcase` | Ready | Pure-Remotion 3×4 editorial repo/skill showcase (no Python needed). Supports per-card `installCommand` overrides, spring pop focus, and dark bottom terminal bar. |
+| `predictions` | `input/predictions/*.txt` → `src/data/predictions.json` | `PredictionsHUD` | Ready | Pure-Remotion cosmic broadcast forecast deck (no Python needed): split-flap year intro, 6 hero variants (`orbit-icons`, `bars`, `counter`, `versus`, `ticket`, `image`), mid-slide twist reveals, counting odds lower-third, and 2-column checklist scorecard outro. |
+
+### Pure-Remotion Render Commands
+
+```powershell
+# Render card-grid showcase directly from src/data/card_grid.json
+npx remotion render CardGridShowcase "output/card_grid_demo.mp4"
+
+# Render predictions forecast deck directly from src/data/predictions.json
+npx remotion render PredictionsHUD "output/predictions_demo.mp4"
+```
 
 ## Verification Checklist
 

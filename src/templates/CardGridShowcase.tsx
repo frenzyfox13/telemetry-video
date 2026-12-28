@@ -221,10 +221,10 @@ export const CardGridShowcase: React.FC<CardGridShowcaseProps> = ({ data }) => {
                   const localFrame = Math.max(0, frame - globalIdx * framesPerCard);
                   const pop = isActive
                     ? spring({
-                        frame: localFrame,
-                        fps,
-                        config: { damping: 14, stiffness: 180, mass: 0.7 },
-                      })
+                      frame: localFrame,
+                      fps,
+                      config: { damping: 14, stiffness: 180, mass: 0.7 },
+                    })
                     : 0;
 
                   const scale = 1 + pop * 0.06;

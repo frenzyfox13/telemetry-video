@@ -1,0 +1,63 @@
+{
+  "title": "THE YEAR EVERYTHING FLIPS",
+  "subtitle": "Five bold bets worth keeping score on.",
+  "yearBadge": "2027",
+  "topBadge": "2027 FORECAST",
+  "scorecardTitle": "KEEP SCORE IN 2027",
+  "handle": "X @mujebolnedo",
+  "bgAudio": "",
+  "introFrames": 90,
+  "slideFrames": 105,
+  "outroFrames": 150,
+  "items": [
+    {
+      "number": 1,
+      "category": "AI AGENTS",
+      "headline": "Solo builders run full creative studios from one laptop",
+      "subtext": "One prompt turns raw clips into finished visual stories.",
+      "odds": 72,
+      "oddsLabel": "2027 ODDS",
+      "heroVariant": "orbit-icons"
+    },
+    {
+      "number": 2,
+      "category": "VIDEO CRAFT",
+      "headline": "Code-first video tools overtake template drag-and-drop",
+      "subtext": "Reusable JSON templates let creators ship daily reels fast.",
+      "odds": 48,
+      "oddsLabel": "2027 ODDS",
+      "heroVariant": "bars"
+    },
+    {
+      "number": 3,
+      "category": "MILESTONE",
+      "headline": "A viral creator hits 1,000 automated episodes without a crew",
+      "subtext": "Consistency beats massive budgets every single week.",
+      "odds": 34,
+      "oddsLabel": "2027 ODDS",
+      "heroVariant": "counter",
+      "twist": "0999 → 1000"
+    },
+    {
+      "number": 4,
+      "category": "SHOWDOWN",
+      "headline": "Local CPU models match cloud APIs on everyday editing tasks",
+      "subtext": "Zero subscriptions, instant privacy, offline workflows.",
+      "odds": 61,
+      "oddsLabel": "2027 ODDS",
+      "heroVariant": "versus",
+      "twist": "LOCAL WINS"
+    },
+    {
+      "number": 5,
+      "category": "WILDCARD",
+      "headline": "One weekend open-source tool takes the top spot overnight",
+      "subtext": "Small teams shipping with heart still surprise the giants.",
+      "odds": 24,
+      "oddsLabel": "2027 ODDS",
+      "heroVariant": "ticket",
+      "twist": "LONG SHOT"
+    }
+  ]
+}
+

@@ -19,10 +19,12 @@ import { Composition } from "remotion";
 import type { CuesData, GazeTelemetryData, TelemetryData } from "./components/TelemetryTypes";
 import cardGridRaw from "./data/card_grid.json";
 import cuesRaw from "./data/cues.json";
+import predictionsRaw from "./data/predictions.json";
 import telemetryRaw from "./data/telemetry.json";
 import { CardGridShowcase, type CardGridData } from "./templates/CardGridShowcase";
 import { FaceAudioHUD } from "./templates/FaceAudioHUD";
 import { GazeHUD } from "./templates/GazeHUD";
+import { PredictionsHUD, type PredictionsData } from "./templates/PredictionsHUD";
 import { SportsHUD, type SportsTelemetryData } from "./templates/SportsHUD";
 
 const cues = cuesRaw as CuesData;
@@ -31,6 +33,11 @@ const cardGridDuration = Math.max(
   30,
   (cardGridData.cards?.length || 12) * Math.max(12, cardGridData.framesPerCard ?? 30)
 );
+const predictionsData = predictionsRaw as PredictionsData;
+const predictionsDuration =
+  (predictionsData.introFrames ?? 90) +
+  (predictionsData.items?.length || 5) * (predictionsData.slideFrames ?? 105) +
+  (predictionsData.outroFrames ?? 150);
 const rawPreset = (telemetryRaw as { preset?: string }).preset;
 const faceAudioTelemetry = telemetryRaw as unknown as TelemetryData;
 const gazeTelemetry = telemetryRaw as unknown as GazeTelemetryData;
@@ -89,6 +96,17 @@ export const RemotionRoot: React.FC = () => {
         height={720}
         defaultProps={{
           data: cardGridData,
+        }}
+      />
+      <Composition
+        id="PredictionsHUD"
+        component={PredictionsHUD}
+        durationInFrames={predictionsDuration}
+        fps={30}
+        width={1280}
+        height={720}
+        defaultProps={{
+          data: predictionsData,
         }}
       />
     </>
