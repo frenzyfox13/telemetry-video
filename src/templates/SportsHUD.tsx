@@ -1,28 +1,38 @@
 /**
  * src/templates/SportsHUD.tsx
  * ===========================
- * Remotion template for the `sports` preset (WWE / action breakdown style).
+ * Upgraded 4:5 portrait (1080 × 1350) broadcast breakdown template (`SportsHUD`).
+ * Upgraded in place so text and numbers are large, legible on mobile, and never
+ * buried under X / Reels / video player scrub bars.
  *
- * Layers (back to front):
- *   1. Base `<OffthreadVideo>` preserving original audio on playback.
- *   2. Soft edge vignette for crisp overlay legibility.
- *   3. Dynamic SVG tracking layer (only drawn when `poseDetected` is true so
- *      wide/scoped shots never show floating or offset boxes!):
- *        - Corner tracking brackets following the subject's bounding box
- *        - Circular callout ring on the tracked key joint
- *        - Smooth curved motion arc trail fading behind recent frames
- *   4. Top-left phase pill (`FRAME BY FRAME`, `OVERWATCH | LIVE`, `REPLAY | 1x`)
- *   5. Top-right live elapsed timer & frame counter (`0.37 s · 11 frames`)
- *   6. Bottom HUD: crisp headline cue bar + 4 color-coded animated SVG waveform
- *      commentary tracks (`Astra 6.3`, `Opus 5.6`, `Grok`, `DeepSeek`) with
- *      typewriter reaction lines synced to each beat from `src/data/cues.json`.
+ * Layout:
+ *   - Top ~48% (648px tall): Edge-to-edge video preserving original audio, phase
+ *     pill, live timer/frame counter, and OPTIONAL pose tracking brackets/trail
+ *     (toggle off anytime via `showTracking: false` in `cues.json` or `--no-tracking`).
+ *   - Optional red alert strip between video and dashboard during peak beats
+ *     (driven by `alertBanner` inside `src/data/cues.json`).
+ *   - Bottom ~52% (clean white `#FFFFFF` dashboard):
+ *       - Bold title + uppercase subtitle + bordered timer pill
+ *       - 4 stacked, full-width AI rows with icon badge, model name, solid
+ *         color-coded action pill, smoothly counting `%` readout, crisp 1-line
+ *         commentary quote, and right-side mini rising sparkline (`INTENSITY`)
+ *       - Safe ~64px bottom footer margin containing ONLY `<Watermark />`
  *
  * Where to customize:
- *   - Edit `headline` and `commentary` inside `src/data/cues.json`.
+ *   - Edit titles, `showTracking`, `alertBanner`, and per-beat `action`/`pct`/`text`
+ *     directly inside `src/data/cues.json`.
  */
 
 import React from "react";
-import { AbsoluteFill, OffthreadVideo, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import {
+  AbsoluteFill,
+  OffthreadVideo,
+  interpolate,
+  spring,
+  staticFile,
+  useCurrentFrame,
+  useVideoConfig,
+} from "remotion";
 import { StatusPill } from "../components/MetricBadge";
 import { CornerReticle } from "../components/Reticle";
 import type { CuesData, NormalizedPoint, VideoMeta } from "../components/TelemetryTypes";
@@ -49,6 +59,10 @@ export interface CommentaryLine {
   startSec: number;
   endSec: number;
   text: string;
+  /** Solid pill label such as "FLAG BLAST", "ZOOM IN", "TRACK SQUAD" */
+  action?: string;
+  /** Target percentage readout for this beat (0..100) */
+  pct?: number;
 }
 
 export interface CommentaryTrack {
@@ -57,20 +71,97 @@ export interface CommentaryTrack {
   lines: CommentaryLine[];
 }
 
+export interface AlertBannerCue {
+  startSec: number;
+  endSec: number;
+  text: string;
+}
+
 type SportsHUDProps = {
   telemetry: SportsTelemetryData;
   cues: CuesData & {
-    tracks?: string[];
+    subtitle?: string;
+    showTracking?: boolean;
+    metricLabel?: string;
+    alertBanner?: AlertBannerCue;
     commentary?: CommentaryTrack[];
   };
 };
 
 const DEFAULT_TRACKS: CommentaryTrack[] = [
-  { name: "Astra 6.3", color: "#F59E0B", lines: [] },
-  { name: "Opus 5.6", color: "#38BDF8", lines: [] },
-  { name: "Grok", color: "#34D399", lines: [] },
-  { name: "DeepSeek", color: "#F472B6", lines: [] },
+  { name: "Astra 6.3", color: "#D97706", lines: [] },
+  { name: "Opus 5.6", color: "#2563EB", lines: [] },
+  { name: "Grok", color: "#059669", lines: [] },
+  { name: "DeepSeek", color: "#DB2777", lines: [] },
 ];
+
+/** Compact colored geometric icon for each AI row */
+const TrackIcon: React.FC<{ index: number; color: string }> = ({ index, color }) => {
+  const stroke = { stroke: color, strokeWidth: 2.2, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, fill: "none" };
+  return (
+    <svg width={20} height={20} viewBox="0 0 24 24">
+      {index === 0 ? (
+        <path d="M12 3l2.6 5.6L21 9.5l-4.5 4.2 1.1 6.3L12 17l-5.6 3 1.1-6.3L3 9.5l6.4-.9L12 3z" {...stroke} />
+      ) : index === 1 ? (
+        <>
+          <circle cx="12" cy="12" r="8" {...stroke} />
+          <circle cx="12" cy="12" r="3" fill={color} />
+        </>
+      ) : index === 2 ? (
+        <path d="M13 2L4 14h7l-1 8 10-12h-7l0-8z" {...stroke} />
+      ) : (
+        <>
+          <path d="M3 17l6-6 4 4 8-8" {...stroke} />
+          <path d="M17 7h4v4" {...stroke} />
+        </>
+      )}
+    </svg>
+  );
+};
+
+/** Right-side mini rising sparkline chart (`THREAT LEVEL` / `INTENSITY`) */
+const MiniSparkline: React.FC<{
+  color: string;
+  pct: number;
+  label: string;
+  frame: number;
+  trackIdx: number;
+}> = ({ color, pct, label, frame, trackIdx }) => {
+  const w = 132;
+  const h = 42;
+  const level = Math.max(0.12, Math.min(1, pct / 100));
+  const points = Array.from({ length: 10 }).map((_, i) => {
+    const t = i / 9;
+    const ripple = Math.sin(frame * 0.08 + trackIdx * 1.3 + i * 0.9) * 0.06;
+    const val = Math.max(0.08, Math.min(0.96, 0.14 + t * level * 0.78 + ripple));
+    return [i * (w / 9), h - 4 - val * (h - 10)] as [number, number];
+  });
+  const path = points.map(([x, y], i) => `${i === 0 ? "M" : "L"} ${x.toFixed(1)} ${y.toFixed(1)}`).join(" ");
+  const [lastX, lastY] = points[points.length - 1];
+  const fillPath = `${path} L ${w} ${h} L 0 ${h} Z`;
+
+  return (
+    <div style={{ width: w, display: "flex", flexDirection: "column", alignItems: "flex-end", gap: 4, flexShrink: 0 }}>
+      <span
+        style={{
+          fontSize: 10,
+          fontWeight: 700,
+          letterSpacing: "0.08em",
+          color: "#64748B",
+          fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace",
+        }}
+      >
+        {label}
+      </span>
+      <svg width={w} height={h} style={{ display: "block", overflow: "visible" }}>
+        <line x1={0} y1={h - 4} x2={w} y2={h - 4} stroke="#E2E8F0" strokeWidth={1} />
+        <path d={fillPath} fill={color} fillOpacity={0.12} />
+        <path d={path} fill="none" stroke={color} strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" />
+        <circle cx={lastX} cy={lastY} r={4} fill={color} stroke="#FFFFFF" strokeWidth={1.8} />
+      </svg>
+    </div>
+  );
+};
 
 export const SportsHUD: React.FC<SportsHUDProps> = ({ telemetry, cues }) => {
   const frame = useCurrentFrame();
@@ -78,6 +169,7 @@ export const SportsHUD: React.FC<SportsHUDProps> = ({ telemetry, cues }) => {
 
   const accentColor = cues.accentColor || "#F59E0B";
   const currentSec = frame / Math.max(1, fps);
+  const totalSec = (telemetry.meta?.durationSec ?? (telemetry.frames?.length || 1) / Math.max(1, fps));
   const safeFrames = telemetry.frames ?? [];
   const safeSegments = telemetry.segments ?? [];
   const frameIdx = Math.min(Math.max(0, frame), Math.max(0, safeFrames.length - 1));
@@ -88,243 +180,372 @@ export const SportsHUD: React.FC<SportsHUDProps> = ({ telemetry, cues }) => {
     safeSegments[0];
   const phaseLabel = activeSegment?.label ?? "FRAME BY FRAME";
 
-  const tracks = cues.commentary && cues.commentary.length >= 4 ? cues.commentary.slice(0, 4) : DEFAULT_TRACKS;
-  const poseVisible = Boolean(data?.poseDetected);
+  const showTracking = cues.showTracking !== false;
+  const poseVisible = showTracking && Boolean(data?.poseDetected);
 
+  // Top ~48% video stage geometry (1080 × 648 inside 1080 × 1350)
+  const videoH = Math.round(height * 0.48);
+
+  // Optional red alert strip sliding in cleanly during peak beat
+  const alertCue = cues.alertBanner;
+  const alertActive = Boolean(
+    alertCue && currentSec >= alertCue.startSec && currentSec <= alertCue.endSec
+  );
+  const alertAnim = alertActive && alertCue
+    ? spring({
+        frame: Math.max(0, frame - Math.round(alertCue.startSec * fps)),
+        fps,
+        config: { damping: 18, stiffness: 180 },
+      })
+    : 0;
+  const alertHeight = alertActive ? Math.round(alertAnim * 46) : 0;
+
+  // Map normalized pose coordinates onto edge-to-edge video (`objectFit: cover`)
   const trailPoints = data?.trail ?? [];
   const trailPath =
     poseVisible && trailPoints.length > 1
       ? trailPoints
-        .map((pt, i) => `${i === 0 ? "M" : "L"} ${(pt.x * width).toFixed(1)} ${(pt.y * height).toFixed(1)}`)
-        .join(" ")
+          .map((pt, i) => `${i === 0 ? "M" : "L"} ${(pt.x * width).toFixed(1)} ${(pt.y * videoH).toFixed(1)}`)
+          .join(" ")
       : "";
 
   const boxX = (data?.box?.x ?? 0.3) * width;
-  const boxY = (data?.box?.y ?? 0.14) * height;
+  const boxY = (data?.box?.y ?? 0.14) * videoH;
   const boxW = (data?.box?.w ?? 0.3) * width;
-  // Keep bottom corner brackets cleanly above the headline + 4-track commentary bar
-  const maxBoxBottom = height * 0.77;
-  const boxH = Math.max(40, Math.min((data?.box?.h ?? 0.65) * height, maxBoxBottom - boxY));
+  const boxH = Math.max(40, Math.min((data?.box?.h ?? 0.65) * videoH, videoH - boxY - 12));
   const calloutX = (data?.callout?.x ?? 0.5) * width;
-  const calloutY = (data?.callout?.y ?? 0.45) * height;
-  const vel = data?.velocity ?? 0.3;
-
-  // Responsive scale so HUD proportions feel identical at 1280x720 and 1920x1080
-  const uiScale = width / 1280;
+  const calloutY = (data?.callout?.y ?? 0.45) * videoH;
 
   const activeHeadline =
     cues.headlines?.find((h) => currentSec >= h.startSec && currentSec <= h.endSec)?.text ??
     cues.headline ??
-    "";
+    "What would each AI do?";
+  const tracks = cues.commentary && cues.commentary.length >= 4 ? cues.commentary.slice(0, 4) : DEFAULT_TRACKS;
+  const metricLabel = cues.metricLabel || "INTENSITY";
 
   return (
-    <AbsoluteFill style={{ backgroundColor: "#090D16", overflow: "hidden" }}>
-      {/* 1. Base video layer (unmuted so original audio plays cleanly) */}
-      {telemetry.meta?.videoSrc ? (
-        <OffthreadVideo
-          src={staticFile(telemetry.meta.videoSrc)}
-          style={{ width: "100%", height: "100%", objectFit: "cover" }}
-        />
-      ) : null}
-
-      {/* 2. Subtle edge vignette */}
-      <AbsoluteFill
-        style={{
-          background:
-            "linear-gradient(180deg, rgba(6,10,20,0.46) 0%, rgba(6,10,20,0.03) 26%, rgba(6,10,20,0.08) 62%, rgba(6,10,20,0.84) 100%)",
-          pointerEvents: "none",
-        }}
-      />
-
-      {/* 3. Dynamic SVG overlay (only visible when pose is actively detected) */}
-      {poseVisible ? (
-        <svg width={width} height={height} style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
-          <CornerReticle
-            x={boxX}
-            y={boxY}
-            width={boxW}
-            height={boxH}
-            color={accentColor}
-            cornerLength={28 * uiScale}
-            strokeWidth={2.6 * uiScale}
-          />
-
-          {trailPath ? (
-            <path
-              d={trailPath}
-              fill="none"
-              stroke={accentColor}
-              strokeWidth={3.5 * uiScale}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeOpacity={0.82}
-            />
-          ) : null}
-
-          <g transform={`translate(${calloutX}, ${calloutY})`}>
-            <circle
-              cx={0}
-              cy={0}
-              r={18 * uiScale}
-              fill="rgba(245, 158, 11, 0.16)"
-              stroke={accentColor}
-              strokeWidth={2.2 * uiScale}
-            />
-            <circle cx={0} cy={0} r={4 * uiScale} fill="#FFFFFF" />
-          </g>
-        </svg>
-      ) : null}
-
-      {/* 4. Top-left phase pill */}
-      <div style={{ position: "absolute", top: 28 * uiScale, left: 32 * uiScale, transform: `scale(${uiScale})`, transformOrigin: "top left" }}>
-        <StatusPill label={phaseLabel} accentColor={accentColor} />
-      </div>
-
-      {/* 5. Top-right live elapsed timer & frame counter */}
+    <AbsoluteFill
+      style={{
+        backgroundColor: "#FFFFFF",
+        display: "flex",
+        flexDirection: "column",
+        overflow: "hidden",
+        fontFamily: "ui-sans-serif, system-ui, -apple-system, sans-serif",
+      }}
+    >
+      {/* 1. TOP ~48%: Edge-to-edge video stage (unmuted for original audio) */}
       <div
         style={{
-          position: "absolute",
-          top: 28 * uiScale,
-          right: 32 * uiScale,
-          padding: `${7 * uiScale}px ${15 * uiScale}px`,
-          borderRadius: 999,
-          backgroundColor: "rgba(9, 14, 24, 0.8)",
-          border: "1px solid rgba(248, 250, 252, 0.18)",
-          color: "#F8FAFC",
-          fontSize: 13 * uiScale,
-          fontWeight: 600,
-          fontVariantNumeric: "tabular-nums",
-          fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace",
+          position: "relative",
+          width,
+          height: videoH,
+          backgroundColor: "#090D16",
+          overflow: "hidden",
+          flexShrink: 0,
         }}
       >
-        {currentSec.toFixed(2)} s · {frame} frames
+        {telemetry.meta?.videoSrc ? (
+          <OffthreadVideo
+            src={staticFile(telemetry.meta.videoSrc)}
+            style={{ width: "100%", height: "100%", objectFit: "cover" }}
+          />
+        ) : null}
+
+        {/* Subtle top gradient so pills remain readable */}
+        <div
+          style={{
+            position: "absolute",
+            inset: 0,
+            background: "linear-gradient(180deg, rgba(6,10,20,0.48) 0%, rgba(6,10,20,0.02) 30%, rgba(6,10,20,0.12) 100%)",
+            pointerEvents: "none",
+          }}
+        />
+
+        {/* Optional pose tracking brackets, arc trail & callout */}
+        {poseVisible ? (
+          <svg width={width} height={videoH} style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
+            <CornerReticle
+              x={boxX}
+              y={boxY}
+              width={boxW}
+              height={boxH}
+              color={accentColor}
+              cornerLength={24}
+              strokeWidth={3}
+            />
+
+            {trailPath ? (
+              <path
+                d={trailPath}
+                fill="none"
+                stroke={accentColor}
+                strokeWidth={3.5}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeOpacity={0.85}
+              />
+            ) : null}
+
+            <g transform={`translate(${calloutX}, ${calloutY})`}>
+              <circle cx={0} cy={0} r={16} fill="rgba(245, 158, 11, 0.2)" stroke={accentColor} strokeWidth={2.5} />
+              <circle cx={0} cy={0} r={4} fill="#FFFFFF" />
+            </g>
+          </svg>
+        ) : null}
+
+        {/* Top-left phase pill */}
+        <div style={{ position: "absolute", top: 24, left: 26 }}>
+          <StatusPill label={phaseLabel} accentColor={accentColor} />
+        </div>
+
+        {/* Top-right live elapsed timer & frame counter */}
+        <div
+          style={{
+            position: "absolute",
+            top: 24,
+            right: 26,
+            padding: "8px 16px",
+            borderRadius: 999,
+            backgroundColor: "rgba(9, 14, 24, 0.82)",
+            border: "1px solid rgba(248, 250, 252, 0.2)",
+            color: "#F8FAFC",
+            fontSize: 15,
+            fontWeight: 700,
+            fontVariantNumeric: "tabular-nums",
+            fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace",
+          }}
+        >
+          {currentSec.toFixed(2)} s · {frame} frames
+        </div>
       </div>
 
-      {/* 6. Bottom HUD: headline cue bar + 4 animated SVG waveform commentary tracks */}
+      {/* 2. OPTIONAL RED ALERT STRIP (slides in cleanly between video & dashboard) */}
+      {alertHeight > 0 && alertCue ? (
+        <div
+          style={{
+            width,
+            height: alertHeight,
+            backgroundColor: "#DC2626",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            gap: 10,
+            overflow: "hidden",
+            flexShrink: 0,
+          }}
+        >
+          <span
+            style={{
+              width: 10,
+              height: 10,
+              borderRadius: "50%",
+              backgroundColor: "#FEF08A",
+              boxShadow: "0 0 12px #FEF08A",
+            }}
+          />
+          <span
+            style={{
+              color: "#FFFFFF",
+              fontSize: 15,
+              fontWeight: 800,
+              letterSpacing: "0.12em",
+              fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace",
+            }}
+          >
+            {alertCue.text}
+          </span>
+        </div>
+      ) : null}
+
+      {/* 3. BOTTOM ~52%: Clean white `#FFFFFF` dashboard */}
       <div
         style={{
-          position: "absolute",
-          left: 32 * uiScale,
-          right: 32 * uiScale,
-          bottom: 24 * uiScale,
+          flex: 1,
+          backgroundColor: "#FFFFFF",
+          padding: "24px 32px 0 32px",
           display: "flex",
           flexDirection: "column",
-          gap: 10 * uiScale,
+          justifyContent: "space-between",
+          overflow: "hidden",
         }}
       >
-        <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: 12 }}>
-          {activeHeadline ? (
-            <div
+        {/* Header: bold title + uppercase subtitle + bordered timer pill */}
+        <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 16 }}>
+          <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
+            <h1
               style={{
-                padding: `${9 * uiScale}px ${16 * uiScale}px`,
-                borderRadius: 10 * uiScale,
-                backgroundColor: "rgba(9, 14, 24, 0.82)",
-                border: "1px solid rgba(248, 250, 252, 0.16)",
-                color: "#F8FAFC",
-                fontSize: 17 * uiScale,
-                fontWeight: 600,
-                letterSpacing: "-0.01em",
-                fontFamily: "ui-sans-serif, system-ui, -apple-system, sans-serif",
+                margin: 0,
+                color: "#0F172A",
+                fontSize: 30,
+                fontWeight: 800,
+                letterSpacing: "-0.025em",
+                lineHeight: 1.15,
+              }}
+            >
+              {cues.title || "What would each AI do?"}
+            </h1>
+            <span
+              style={{
+                color: "#64748B",
+                fontSize: 12,
+                fontWeight: 700,
+                letterSpacing: "0.09em",
+                textTransform: "uppercase",
+                fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace",
               }}
             >
               {activeHeadline}
-            </div>
-          ) : (
-            <div />
-          )}
+            </span>
+          </div>
 
-          <Watermark
-            variant="dark"
-            style={{ fontSize: 11 * uiScale, paddingBottom: 4 * uiScale, paddingRight: 4 * uiScale }}
-          />
+          <div
+            style={{
+              padding: "7px 14px",
+              borderRadius: 10,
+              border: "1.5px solid #CBD5E1",
+              backgroundColor: "#F8FAFC",
+              color: "#0F172A",
+              fontSize: 14,
+              fontWeight: 700,
+              fontVariantNumeric: "tabular-nums",
+              fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace",
+              whiteSpace: "nowrap",
+              flexShrink: 0,
+            }}
+          >
+            {currentSec.toFixed(1)}s / {totalSec.toFixed(1)}s
+          </div>
         </div>
 
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(4, minmax(0, 1fr))",
-            gap: 10 * uiScale,
-          }}
-        >
-          {tracks.map((track, trackIdx) => {
+        {/* 4 stacked, full-width AI rows */}
+        <div style={{ display: "flex", flexDirection: "column", gap: 12, marginTop: 14, flex: 1, justifyContent: "center" }}>
+          {tracks.map((track, idx) => {
             const activeLine =
               track.lines.find((l) => currentSec >= l.startSec && currentSec <= l.endSec) ??
               track.lines[track.lines.length - 1];
-            let shownText = "";
-            if (activeLine) {
-              const dur = Math.max(0.4, activeLine.endSec - activeLine.startSec);
-              const elapsed = Math.max(0, currentSec - activeLine.startSec);
-              const frac = Math.min(1, elapsed / (dur * 0.45));
-              shownText = activeLine.text.slice(0, Math.max(1, Math.floor(activeLine.text.length * frac)));
-            }
+            const prevLineIdx = activeLine ? track.lines.indexOf(activeLine) - 1 : -1;
+            const prevPct = prevLineIdx >= 0 ? (track.lines[prevLineIdx]?.pct ?? 40) : 25;
+            const targetPct = activeLine?.pct ?? 65;
 
-            const barCount = 16;
+            const lineStartFrame = activeLine ? Math.round(activeLine.startSec * fps) : 0;
+            const countedPct = Math.round(
+              interpolate(frame, [lineStartFrame, lineStartFrame + 18], [prevPct, targetPct], {
+                extrapolateLeft: "clamp",
+                extrapolateRight: "clamp",
+              })
+            );
+
+            const actionLabel = activeLine?.action || "ANALYZE";
+            const quoteText = activeLine?.text || "";
+
             return (
               <div
                 key={track.name}
                 style={{
-                  padding: `${9 * uiScale}px ${12 * uiScale}px`,
-                  borderRadius: 10 * uiScale,
-                  backgroundColor: "rgba(9, 14, 24, 0.82)",
-                  border: "1px solid rgba(248, 250, 252, 0.14)",
                   display: "flex",
-                  flexDirection: "column",
-                  gap: 6 * uiScale,
-                  minHeight: 78 * uiScale,
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  gap: 18,
+                  padding: "14px 18px",
+                  borderRadius: 16,
+                  backgroundColor: "#F8FAFC",
+                  border: "1.5px solid #E2E8F0",
+                  boxShadow: "0 2px 10px rgba(15, 23, 42, 0.04)",
                 }}
               >
-                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
-                  <span
+                {/* Left content stack */}
+                <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: 7, minWidth: 0 }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+                    <div
+                      style={{
+                        width: 34,
+                        height: 34,
+                        borderRadius: 10,
+                        backgroundColor: `${track.color}18`,
+                        border: `1.5px solid ${track.color}40`,
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        flexShrink: 0,
+                      }}
+                    >
+                      <TrackIcon index={idx} color={track.color} />
+                    </div>
+
+                    <span style={{ color: "#0F172A", fontSize: 21, fontWeight: 800, letterSpacing: "-0.015em" }}>
+                      {track.name}
+                    </span>
+
+                    <span
+                      style={{
+                        padding: "4px 11px",
+                        borderRadius: 999,
+                        backgroundColor: track.color,
+                        color: "#FFFFFF",
+                        fontSize: 11,
+                        fontWeight: 800,
+                        letterSpacing: "0.08em",
+                        fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace",
+                        whiteSpace: "nowrap",
+                      }}
+                    >
+                      {actionLabel}
+                    </span>
+
+                    <span
+                      style={{
+                        marginLeft: "auto",
+                        color: track.color,
+                        fontSize: 23,
+                        fontWeight: 900,
+                        fontVariantNumeric: "tabular-nums",
+                        fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace",
+                      }}
+                    >
+                      {countedPct}%
+                    </span>
+                  </div>
+
+                  <p
                     style={{
-                      color: track.color,
-                      fontSize: 11 * uiScale,
-                      fontWeight: 700,
-                      letterSpacing: "0.06em",
-                      fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace",
+                      margin: 0,
+                      color: "#334155",
+                      fontSize: 17,
+                      fontWeight: 500,
+                      lineHeight: 1.25,
                       whiteSpace: "nowrap",
+                      overflow: "hidden",
+                      textOverflow: "ellipsis",
                     }}
                   >
-                    {track.name}
-                  </span>
-
-                  <svg width={88 * uiScale} height={18 * uiScale} viewBox="0 0 128 22" preserveAspectRatio="none">
-                    {Array.from({ length: barCount }).map((_, b) => {
-                      const phase = frame * 0.24 + trackIdx * 1.4 + b * 0.55;
-                      const energy = 0.25 + Math.abs(Math.sin(phase)) * (0.45 + vel * 0.55);
-                      const barH = Math.max(3, energy * 20);
-                      return (
-                        <rect
-                          key={b}
-                          x={b * 8}
-                          y={(22 - barH) * 0.5}
-                          width={5}
-                          height={barH}
-                          rx={2.5}
-                          fill={track.color}
-                          fillOpacity={0.9}
-                        />
-                      );
-                    })}
-                  </svg>
+                    {quoteText}
+                  </p>
                 </div>
 
-                <span
-                  style={{
-                    color: "rgba(241, 245, 249, 0.94)",
-                    fontSize: 11.5 * uiScale,
-                    lineHeight: 1.32,
-                    fontFamily: "ui-sans-serif, system-ui, -apple-system, sans-serif",
-                    overflow: "hidden",
-                    display: "-webkit-box",
-                    WebkitLineClamp: 2,
-                    WebkitBoxOrient: "vertical",
-                  }}
-                >
-                  {shownText}
-                </span>
+                {/* Right mini sparkline chart */}
+                <MiniSparkline
+                  color={track.color}
+                  pct={countedPct}
+                  label={metricLabel}
+                  frame={frame}
+                  trackIdx={idx}
+                />
               </div>
             );
           })}
+        </div>
+
+        {/* Safe ~64px bottom footer margin: ONLY Watermark so player scrub bars never bury content */}
+        <div
+          style={{
+            height: 64,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "flex-end",
+            flexShrink: 0,
+          }}
+        >
+          <Watermark variant="light" style={{ fontSize: 16 }} />
         </div>
       </div>
     </AbsoluteFill>

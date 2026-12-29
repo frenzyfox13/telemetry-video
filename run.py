@@ -61,12 +61,15 @@ def _npx_cmd() -> str:
 
 def _render_verification_stills(
     composition_id: str,
+    preset: str,
     clip_stem: str,
     frame_count: int,
     sample_frames: list[int] | None = None,
 ) -> None:
-    """Render 3 verification still frames into `output/` for a quick visual check."""
+    """Render 3 verification still frames into `output/<preset>/` for a quick visual check."""
     npx = _npx_cmd()
+    preset_out_dir = OUTPUT_DIR / preset
+    preset_out_dir.mkdir(parents=True, exist_ok=True)
     last_frame = max(0, frame_count - 1)
     if sample_frames is None:
         sample_frames = sorted(
@@ -78,7 +81,7 @@ def _render_verification_stills(
         )
 
     for idx, frame_num in enumerate(sample_frames, start=1):
-        out_png = OUTPUT_DIR / f"verify_{clip_stem}_{idx}_f{frame_num}.png"
+        out_png = preset_out_dir / f"verify_{clip_stem}_{idx}_f{frame_num}.png"
         print(f"Rendering verification still {idx}/{len(sample_frames)}: {out_png.name}")
         cmd = [
             npx,
@@ -91,10 +94,12 @@ def _render_verification_stills(
         subprocess.run(cmd, cwd=str(PROJECT_ROOT), check=True)
 
 
-def _render_video(composition_id: str, clip_stem: str) -> Path:
-    """Render the full annotated video to `output/<name>.mp4`."""
+def _render_video(composition_id: str, preset: str, clip_stem: str) -> Path:
+    """Render the full annotated video to `output/<preset>/<name>.mp4`."""
     npx = _npx_cmd()
-    out_mp4 = OUTPUT_DIR / f"{clip_stem}.mp4"
+    preset_out_dir = OUTPUT_DIR / preset
+    preset_out_dir.mkdir(parents=True, exist_ok=True)
+    out_mp4 = preset_out_dir / f"{clip_stem}.mp4"
     print(f"Rendering final video: {out_mp4}")
     cmd = [
         npx,
@@ -146,6 +151,11 @@ def main() -> int:
         "--no-replay",
         action="store_true",
         help="Play the full clip once at 1x with live HUD + chart (skip Rewind + ⅓x)",
+    )
+    parser.add_argument(
+        "--no-tracking",
+        action="store_true",
+        help="For sports preset: hide pose tracking brackets/reticles in SportsHUD",
     )
     parser.add_argument(
         "--skip-extract",
@@ -231,6 +241,13 @@ def main() -> int:
         print(f"Reusing {telemetry_path} ({frame_count} frames)")
 
     cues_path = ensure_default_cues(chosen_preset, duration_sec, overwrite=args.overwrite_cues)
+    if args.no_tracking and chosen_preset == "sports":
+        import json
+
+        with cues_path.open("r", encoding="utf-8") as handle:
+            cues_obj = json.load(handle)
+        cues_obj["showTracking"] = False
+        write_json(cues_path, cues_obj)
     print(f"Cues ready at {cues_path}")
 
     # For `gaze`, sample one frame squarely inside each phase (1x, Rewind, ⅓x)
@@ -248,13 +265,13 @@ def main() -> int:
                 for s in segments[:3]
             ]
 
-    _render_verification_stills(composition_id, video_path.stem, frame_count, sample_frames=sample_frames)
+    _render_verification_stills(composition_id, chosen_preset, video_path.stem, frame_count, sample_frames=sample_frames)
 
     if not args.stills_only:
-        out_mp4 = _render_video(composition_id, video_path.stem)
+        out_mp4 = _render_video(composition_id, chosen_preset, video_path.stem)
         print(f"Done! Your rendered video is ready at {out_mp4}")
     else:
-        print("Done! Verification stills saved in output/.")
+        print(f"Done! Verification stills saved in {OUTPUT_DIR / chosen_preset}.")
 
     return 0
 

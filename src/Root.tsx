@@ -19,15 +19,22 @@ import { Composition } from "remotion";
 import type { CuesData, GazeTelemetryData, TelemetryData } from "./components/TelemetryTypes";
 import cardGridRaw from "./data/card_grid.json";
 import cuesRaw from "./data/cues.json";
+import newsMapRaw from "./data/news_map.json";
 import predictionsRaw from "./data/predictions.json";
 import telemetryRaw from "./data/telemetry.json";
 import { CardGridShowcase, type CardGridData } from "./templates/CardGridShowcase";
 import { FaceAudioHUD } from "./templates/FaceAudioHUD";
 import { GazeHUD } from "./templates/GazeHUD";
+import { NewsMapHUD, type NewsMapData } from "./templates/NewsMapHUD";
 import { PredictionsHUD, type PredictionsData } from "./templates/PredictionsHUD";
 import { SportsHUD, type SportsTelemetryData } from "./templates/SportsHUD";
 
 const cues = cuesRaw as CuesData;
+const newsMapData = newsMapRaw as NewsMapData;
+const newsMapDuration =
+  (newsMapData.scene1Frames ?? 225) +
+  (newsMapData.scene2Frames ?? 225) +
+  (newsMapData.scene3Frames ?? 150);
 const cardGridData = cardGridRaw as CardGridData;
 const cardGridDuration = Math.max(
   30,
@@ -80,8 +87,8 @@ export const RemotionRoot: React.FC = () => {
         component={SportsHUD}
         durationInFrames={rawPreset === "sports" ? defaultDuration : 60}
         fps={defaultFps}
-        width={defaultWidth}
-        height={defaultHeight}
+        width={1080}
+        height={1350}
         defaultProps={{
           telemetry: sportsTelemetry,
           cues,
@@ -107,6 +114,17 @@ export const RemotionRoot: React.FC = () => {
         height={720}
         defaultProps={{
           data: predictionsData,
+        }}
+      />
+      <Composition
+        id="NewsMapHUD"
+        component={NewsMapHUD}
+        durationInFrames={newsMapDuration}
+        fps={30}
+        width={1280}
+        height={720}
+        defaultProps={{
+          data: newsMapData,
         }}
       />
     </>

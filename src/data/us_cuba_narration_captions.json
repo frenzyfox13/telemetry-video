@@ -1,0 +1,292 @@
+{
+  "voice": "en-US-AndrewNeural",
+  "rate": "+6%",
+  "text": "Early on December twenty-eighth, U.S. Air Force F-35 fighter jets crossed the Straits of Florida toward Havana. Around two a.m. local time, precision strikes hit a naval shipyard and four warehouses inside the Port of Havana. Washington pointed to an alleged missile and drone program. Havana denied it, severed diplomatic ties, and called an emergency U.N. meeting.",
+  "words": [
+    {
+      "text": "Early",
+      "startMs": 100,
+      "endMs": 477
+    },
+    {
+      "text": "on",
+      "startMs": 489,
+      "endMs": 571
+    },
+    {
+      "text": "December",
+      "startMs": 583,
+      "endMs": 960
+    },
+    {
+      "text": "twenty-eighth",
+      "startMs": 972,
+      "endMs": 1538
+    },
+    {
+      "text": "U.S.",
+      "startMs": 1809,
+      "endMs": 2174
+    },
+    {
+      "text": "Air",
+      "startMs": 2199,
+      "endMs": 2340
+    },
+    {
+      "text": "Force",
+      "startMs": 2352,
+      "endMs": 2682
+    },
+    {
+      "text": "F-35",
+      "startMs": 2706,
+      "endMs": 3755
+    },
+    {
+      "text": "fighter",
+      "startMs": 3767,
+      "endMs": 4097
+    },
+    {
+      "text": "jets",
+      "startMs": 4121,
+      "endMs": 4368
+    },
+    {
+      "text": "crossed",
+      "startMs": 4380,
+      "endMs": 4733
+    },
+    {
+      "text": "the",
+      "startMs": 4746,
+      "endMs": 4828
+    },
+    {
+      "text": "Straits",
+      "startMs": 4840,
+      "endMs": 5217
+    },
+    {
+      "text": "of",
+      "startMs": 5229,
+      "endMs": 5299
+    },
+    {
+      "text": "Florida",
+      "startMs": 5312,
+      "endMs": 5724
+    },
+    {
+      "text": "toward",
+      "startMs": 5736,
+      "endMs": 5995
+    },
+    {
+      "text": "Havana",
+      "startMs": 6008,
+      "endMs": 6397
+    },
+    {
+      "text": "Around",
+      "startMs": 6736,
+      "endMs": 7089
+    },
+    {
+      "text": "two",
+      "startMs": 7101,
+      "endMs": 7313
+    },
+    {
+      "text": "a.m.",
+      "startMs": 7325,
+      "endMs": 7549
+    },
+    {
+      "text": "local",
+      "startMs": 7561,
+      "endMs": 7879
+    },
+    {
+      "text": "time",
+      "startMs": 7892,
+      "endMs": 8281
+    },
+    {
+      "text": "precision",
+      "startMs": 8481,
+      "endMs": 8929
+    },
+    {
+      "text": "strikes",
+      "startMs": 8941,
+      "endMs": 9294
+    },
+    {
+      "text": "hit",
+      "startMs": 9307,
+      "endMs": 9401
+    },
+    {
+      "text": "a",
+      "startMs": 9413,
+      "endMs": 9436
+    },
+    {
+      "text": "naval",
+      "startMs": 9448,
+      "endMs": 9848
+    },
+    {
+      "text": "shipyard",
+      "startMs": 9861,
+      "endMs": 10415
+    },
+    {
+      "text": "and",
+      "startMs": 10474,
+      "endMs": 10591
+    },
+    {
+      "text": "four",
+      "startMs": 10604,
+      "endMs": 10922
+    },
+    {
+      "text": "warehouses",
+      "startMs": 10934,
+      "endMs": 11523
+    },
+    {
+      "text": "inside",
+      "startMs": 11547,
+      "endMs": 11983
+    },
+    {
+      "text": "the",
+      "startMs": 11995,
+      "endMs": 12065
+    },
+    {
+      "text": "Port",
+      "startMs": 12078,
+      "endMs": 12278
+    },
+    {
+      "text": "of",
+      "startMs": 12290,
+      "endMs": 12348
+    },
+    {
+      "text": "Havana",
+      "startMs": 12361,
+      "endMs": 12761
+    },
+    {
+      "text": "Washington",
+      "startMs": 13104,
+      "endMs": 13658
+    },
+    {
+      "text": "pointed",
+      "startMs": 13670,
+      "endMs": 14000
+    },
+    {
+      "text": "to",
+      "startMs": 14012,
+      "endMs": 14106
+    },
+    {
+      "text": "an",
+      "startMs": 14118,
+      "endMs": 14188
+    },
+    {
+      "text": "alleged",
+      "startMs": 14200,
+      "endMs": 14565
+    },
+    {
+      "text": "missile",
+      "startMs": 14578,
+      "endMs": 14967
+    },
+    {
+      "text": "and",
+      "startMs": 14979,
+      "endMs": 15049
+    },
+    {
+      "text": "drone",
+      "startMs": 15061,
+      "endMs": 15332
+    },
+    {
+      "text": "program",
+      "startMs": 15344,
+      "endMs": 15815
+    },
+    {
+      "text": "Havana",
+      "startMs": 16158,
+      "endMs": 16594
+    },
+    {
+      "text": "denied",
+      "startMs": 16606,
+      "endMs": 16995
+    },
+    {
+      "text": "it",
+      "startMs": 17007,
+      "endMs": 17089
+    },
+    {
+      "text": "severed",
+      "startMs": 17443,
+      "endMs": 17737
+    },
+    {
+      "text": "diplomatic",
+      "startMs": 17750,
+      "endMs": 18221
+    },
+    {
+      "text": "ties",
+      "startMs": 18233,
+      "endMs": 18657
+    },
+    {
+      "text": "and",
+      "startMs": 18847,
+      "endMs": 18953
+    },
+    {
+      "text": "called",
+      "startMs": 18965,
+      "endMs": 19283
+    },
+    {
+      "text": "an",
+      "startMs": 19295,
+      "endMs": 19365
+    },
+    {
+      "text": "emergency",
+      "startMs": 19377,
+      "endMs": 19895
+    },
+    {
+      "text": "U.N.",
+      "startMs": 19908,
+      "endMs": 20120
+    },
+    {
+      "text": "meeting",
+      "startMs": 20132,
+      "endMs": 20462
+    }
+  ]
+}

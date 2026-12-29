@@ -1,0 +1,48 @@
+{
+  "badge": "DEC 28, 2026 · HAVANA HARBOR",
+  "routeDisclaimer": "ILLUSTRATIVE ROUTE",
+  "handle": "X @mujebolnedo",
+  "regionalMap": "assets/map_florida_cuba.jpg",
+  "harborMap": "assets/map_havana_harbor.jpg",
+  "sourcesLine": "Sources: Al Jazeera, CBS News, The Hindu, CFR · Routes & positions approximate",
+  "scene1Frames": 225,
+  "scene2Frames": 225,
+  "scene3Frames": 150,
+  "regionalLabels": {
+    "origin": "FLORIDA KEYS",
+    "destination": "HAVANA, CUBA",
+    "waterway": "STRAITS OF FLORIDA"
+  },
+  "harborLabels": {
+    "channel": "HARBOR CHANNEL",
+    "target": "NAVAL SHIPYARD & WAREHOUSES"
+  },
+  "scene1": {
+    "clockStart": "01:48 AM",
+    "clockEnd": "01:59 AM",
+    "kicker": "REGIONAL APPROACH",
+    "headline": "U.S. F-35 fighter jets cross toward Havana",
+    "subtext": "Direct strikes under U.S. Southern Command — first since 1961 Bay of Pigs."
+  },
+  "scene2": {
+    "clock": "02:00 AM",
+    "kicker": "PRECISION STRIKE",
+    "headline": "Shipyard & four warehouses hit at Port of Havana",
+    "subtext": "Small Diameter Bombs reported; Cuban officials cite at least one injury."
+  },
+  "scene3": {
+    "title": "IMMEDIATE AFTERMATH",
+    "leftHeading": "U.S. STATEMENT",
+    "leftPoints": [
+      "Targets alleged drone & missile program",
+      "Warns against any Cuban retaliation",
+      "Follows months of sanctions & fuel blockade"
+    ],
+    "rightHeading": "CUBA RESPONSE",
+    "rightPoints": [
+      "Denies offensive weapons aimed at U.S.",
+      "Severs diplomatic relations with Washington",
+      "Requests emergency UN Security Council session"
+    ]
+  }
+}

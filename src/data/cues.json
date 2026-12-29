@@ -1,54 +1,62 @@
 {
   "preset": "sports",
-  "title": "DESERT CHECKPOINT HIGHLIGHT",
+  "title": "What would each AI do?",
+  "subtitle": "Desert Checkpoint Highlight",
   "badgeLabel": "FRAME BY FRAME",
   "accentColor": "#F59E0B",
-  "headline": "High-ground patience turns smoke and concrete into a clean overwatch.",
+  "showTracking": true,
+  "metricLabel": "THREAT LEVEL",
+  "alertBanner": {
+    "startSec": 5.0,
+    "endSec": 10.5,
+    "text": "HIGH ALERT · CROSSFIRE & SMOKE ACROSS CHECKPOINT"
+  },
+  "headline": "DESERT CHECKPOINT · 0:15–0:32",
   "headlines": [
-    { "startSec": 0.0, "endSec": 5.0, "text": "Smoke erupts across the desert checkpoint as squads scatter." },
-    { "startSec": 5.0, "endSec": 9.5, "text": "Armored trucks hold the road while runners cross through heavy dust." },
-    { "startSec": 9.5, "endSec": 14.0, "text": "Prone cover buys precious seconds behind the concrete barriers." },
-    { "startSec": 14.0, "endSec": 18.0, "text": "0:14 — Sniper overwatch locks in high above the highway lane." }
+    { "startSec": 0.0, "endSec": 5.0, "text": "BEAT 01 · SMOKE ERUPTS AT CHECKPOINT" },
+    { "startSec": 5.0, "endSec": 9.5, "text": "BEAT 02 · ARMORED TRUCK & CROSSING" },
+    { "startSec": 9.5, "endSec": 14.0, "text": "BEAT 03 · PRONE COVER BEHIND BARRIERS" },
+    { "startSec": 14.0, "endSec": 18.0, "text": "BEAT 04 · 0:14 SNIPER OVERWATCH LOCK" }
   ],
   "commentary": [
     {
       "name": "Astra 6.3",
-      "color": "#F59E0B",
+      "color": "#D97706",
       "lines": [
-        { "startSec": 0.0, "endSec": 5.0, "text": "Thick smoke breaks sightlines across the barricade." },
-        { "startSec": 5.0, "endSec": 9.5, "text": "Tracks movement beside the armored truck through swirling dust." },
-        { "startSec": 9.5, "endSec": 14.0, "text": "Low prone cover keeps silhouettes tight behind concrete." },
-        { "startSec": 14.0, "endSec": 18.0, "text": "Smooth scope settle and clean follow-through from the ridge." }
+        { "startSec": 0.0, "endSec": 5.0, "action": "FLAG BLAST", "pct": 74, "text": "Thick smoke breaks sightlines across the barricade." },
+        { "startSec": 5.0, "endSec": 9.5, "action": "TRACK SQUAD", "pct": 88, "text": "Follows movement beside the armored truck through dust." },
+        { "startSec": 9.5, "endSec": 14.0, "action": "HOLD COVER", "pct": 79, "text": "Low prone cover keeps silhouettes tight behind concrete." },
+        { "startSec": 14.0, "endSec": 18.0, "action": "OVERWATCH", "pct": 93, "text": "Smooth scope settle and clean follow-through from ridge." }
       ]
     },
     {
       "name": "Opus 5.6",
-      "color": "#38BDF8",
+      "color": "#2563EB",
       "lines": [
-        { "startSec": 0.0, "endSec": 5.0, "text": "First blast clears the open asphalt and forces cover." },
-        { "startSec": 5.0, "endSec": 9.5, "text": "Calm horizontal sweep reads the full crossing lane." },
-        { "startSec": 9.5, "endSec": 14.0, "text": "Patience holds the angle while dust hides the flank." },
-        { "startSec": 14.0, "endSec": 18.0, "text": "Steady breathing frames the sniper shot over the highway." }
+        { "startSec": 0.0, "endSec": 5.0, "action": "MAP LANE", "pct": 68, "text": "First blast clears the open asphalt and forces cover." },
+        { "startSec": 5.0, "endSec": 9.5, "action": "ZOOM IN", "pct": 84, "text": "Calm horizontal sweep reads the full crossing lane." },
+        { "startSec": 9.5, "endSec": 14.0, "action": "READ ANGLE", "pct": 76, "text": "Patience holds the angle while dust hides the flank." },
+        { "startSec": 14.0, "endSec": 18.0, "action": "LOCK SHOT", "pct": 91, "text": "Steady breathing frames the sniper shot over the road." }
       ]
     },
     {
       "name": "Grok",
-      "color": "#34D399",
+      "color": "#059669",
       "lines": [
-        { "startSec": 0.0, "endSec": 5.0, "text": "Dust wall rises fast—every second counts on that road." },
-        { "startSec": 5.0, "endSec": 9.5, "text": "Two runners sprint straight past the dark convoy." },
-        { "startSec": 9.5, "endSec": 14.0, "text": "Hugging the ground is the smartest move in that crossfire." },
-        { "startSec": 14.0, "endSec": 18.0, "text": "Zero rush on the trigger—clean sniper lock from above." }
+        { "startSec": 0.0, "endSec": 5.0, "action": "BRACE", "pct": 81, "text": "Dust wall rises fast—every second counts on that road." },
+        { "startSec": 5.0, "endSec": 9.5, "action": "CALL RUSH", "pct": 94, "text": "Two runners sprint straight past the dark convoy." },
+        { "startSec": 9.5, "endSec": 14.0, "action": "STAY LOW", "pct": 82, "text": "Hugging the ground is the smartest move in crossfire." },
+        { "startSec": 14.0, "endSec": 18.0, "action": "HOLD FIRE", "pct": 90, "text": "Zero rush on the trigger—clean lock from above." }
       ]
     },
     {
       "name": "DeepSeek",
-      "color": "#F472B6",
+      "color": "#DB2777",
       "lines": [
-        { "startSec": 0.0, "endSec": 5.0, "text": "Wide convoy spread fragments attention right at impact." },
-        { "startSec": 5.0, "endSec": 9.5, "text": "Even pacing tracks the crossing between both trucks." },
-        { "startSec": 9.5, "endSec": 14.0, "text": "Concrete barriers absorb the rush while angles reset." },
-        { "startSec": 14.0, "endSec": 18.0, "text": "Minimal recoil recovery closes out the overwatch beat." }
+        { "startSec": 0.0, "endSec": 5.0, "action": "SCAN RISK", "pct": 63, "text": "Wide convoy spread splits attention right at impact." },
+        { "startSec": 5.0, "endSec": 9.5, "action": "MEASURE", "pct": 85, "text": "Even pacing tracks the crossing between both trucks." },
+        { "startSec": 9.5, "endSec": 14.0, "action": "RESET", "pct": 72, "text": "Concrete barriers absorb the rush while angles reset." },
+        { "startSec": 14.0, "endSec": 18.0, "action": "RECOVER", "pct": 87, "text": "Minimal recoil recovery closes out the overwatch beat." }
       ]
     }
   ]

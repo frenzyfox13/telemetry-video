@@ -9,8 +9,8 @@ Use this skill whenever the user drops a new clip into `input/` and asks to anal
 
 ## Workspace Layout
 
-- `input/` — Drop raw source clips into preset subfolders (`input/face-audio/`, `input/gaze/`, `input/sports/`) and `run.py` will auto-detect the matching preset!
-- `output/` — Final rendered MP4s (`output/<name>.mp4`) and verification PNG stills (`output/verify_<name>_*.png`).
+- `input/` — Drop raw source clips into preset subfolders (`input/face-audio/`, `input/gaze/`, `input/sports/`, `input/predictions/`, `input/card-grid/`, `input/news-map/`) and `run.py` will auto-detect the matching preset!
+- `output/` — Mirrors `input/` so renders never mix together: `output/<preset>/<name>.mp4` and `output/<preset>/verify_<name>_*.png`.
 - `analyze/` — Local CPU extraction scripts (Python 3.11 inside `.venv`).
   - `common.py` — Shared `ffprobe` metadata reader, FFmpeg clip prep (slow-mo, rewind, audio WAV extraction), JSON writer, and default `cues.json` builder.
   - `extract_face_audio.py` — Face Landmarker + Hand Landmarker + Librosa pitch & mel spectrogram extractor.
@@ -53,14 +53,31 @@ npm run dev
 | `card-grid` | `src/data/card_grid.json` | `CardGridShowcase` | Ready | Pure-Remotion 3×4 editorial repo/skill showcase (no Python needed). Supports per-card `installCommand` overrides, spring pop focus, and dark bottom terminal bar. |
 | `predictions` | `input/predictions/*.txt` → `src/data/predictions.json` | `PredictionsHUD` | Ready | Pure-Remotion cosmic broadcast forecast deck (no Python needed): split-flap year intro, 6 hero variants (`orbit-icons`, `bars`, `counter`, `versus`, `ticket`, `image`), mid-slide twist reveals, counting odds lower-third, and 2-column checklist scorecard outro. |
 
+### American English Voiceover (News & Explainers)
+
+Saved default voice: **`en-US-AndrewNeural`** (`rate="+6%"`) via `edge-tts` (free, zero API keys, outputs MP3 + exact word timings for 2–4 word captions).
+
+```powershell
+# Generate MP3 narration + word-level timestamps in one pass
+.\.venv\Scripts\python.exe analyze/make_voice.py --name us_cuba_narration --text "Your short news script here."
+
+# Or read from a text file
+.\.venv\Scripts\python.exe analyze/make_voice.py --name my_news --file input/predictions/script.txt
+
+# Alternate American voices: en-US-GuyNeural (anchor), en-US-BrianNeural (storyteller), en-US-AvaNeural (female)
+```
+
 ### Pure-Remotion Render Commands
 
 ```powershell
 # Render card-grid showcase directly from src/data/card_grid.json
-npx remotion render CardGridShowcase "output/card_grid_demo.mp4"
+npx remotion render CardGridShowcase "output/card-grid/card_grid_demo.mp4"
 
 # Render predictions forecast deck directly from src/data/predictions.json
-npx remotion render PredictionsHUD "output/predictions_demo.mp4"
+npx remotion render PredictionsHUD "output/predictions/predictions_demo.mp4"
+
+# Render aerial news map explainer directly from src/data/news_map.json
+npx remotion render NewsMapHUD "output/news-map/us_cuba_strike_map.mp4"
 ```
 
 ## Verification Checklist
