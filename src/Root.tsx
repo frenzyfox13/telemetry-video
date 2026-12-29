@@ -20,12 +20,19 @@ import type { CuesData, GazeTelemetryData, TelemetryData } from "./components/Te
 import cardGridRaw from "./data/card_grid.json";
 import cuesRaw from "./data/cues.json";
 import newsMapRaw from "./data/news_map.json";
+import onTheRecordCuesRaw from "./data/on_the_record_cues.json";
+import onTheRecordRaw from "./data/on_the_record.json";
 import predictionsRaw from "./data/predictions.json";
 import telemetryRaw from "./data/telemetry.json";
 import { CardGridShowcase, type CardGridData } from "./templates/CardGridShowcase";
 import { FaceAudioHUD } from "./templates/FaceAudioHUD";
 import { GazeHUD } from "./templates/GazeHUD";
 import { NewsMapHUD, type NewsMapData } from "./templates/NewsMapHUD";
+import {
+  OnTheRecordHUD,
+  type OnTheRecordCues,
+  type OnTheRecordData,
+} from "./templates/OnTheRecordHUD";
 import { PredictionsHUD, type PredictionsData } from "./templates/PredictionsHUD";
 import { SportsHUD, type SportsTelemetryData } from "./templates/SportsHUD";
 
@@ -41,6 +48,12 @@ const cardGridDuration = Math.max(
   (cardGridData.cards?.length || 12) * Math.max(12, cardGridData.framesPerCard ?? 30)
 );
 const predictionsData = predictionsRaw as PredictionsData;
+const onTheRecordData = onTheRecordRaw as unknown as OnTheRecordData;
+const onTheRecordCues = onTheRecordCuesRaw as OnTheRecordCues;
+const onTheRecordFps = Math.max(1, Math.round(onTheRecordData.meta?.fps || 30));
+const onTheRecordFollowUpFrames = onTheRecordCues.followUpCard?.durationFrames ?? 0;
+const onTheRecordDuration =
+  Math.max(1, onTheRecordData.meta?.frameCount || 60) + onTheRecordFollowUpFrames;
 const predictionsDuration =
   (predictionsData.introFrames ?? 90) +
   (predictionsData.items?.length || 5) * (predictionsData.slideFrames ?? 105) +
@@ -125,6 +138,18 @@ export const RemotionRoot: React.FC = () => {
         height={720}
         defaultProps={{
           data: newsMapData,
+        }}
+      />
+      <Composition
+        id="OnTheRecordHUD"
+        component={OnTheRecordHUD}
+        durationInFrames={onTheRecordDuration}
+        fps={onTheRecordFps}
+        width={1920}
+        height={1080}
+        defaultProps={{
+          telemetry: onTheRecordData,
+          cues: onTheRecordCues,
         }}
       />
     </>

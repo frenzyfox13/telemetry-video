@@ -1,62 +1,62 @@
 {
   "preset": "sports",
-  "title": "What would each AI do?",
-  "subtitle": "Desert Checkpoint Highlight",
-  "badgeLabel": "FRAME BY FRAME",
-  "accentColor": "#F59E0B",
-  "showTracking": true,
-  "metricLabel": "THREAT LEVEL",
-  "alertBanner": {
-    "startSec": 5.0,
-    "endSec": 10.5,
-    "text": "HIGH ALERT · CROSSFIRE & SMOKE ACROSS CHECKPOINT"
-  },
-  "headline": "DESERT CHECKPOINT · 0:15–0:32",
+  "title": "Why do people dream about living in Miami?",
+  "badgeLabel": "8x TIMELAPSE",
+  "accentColor": "#0EA5E9",
+  "showTracking": false,
+  "metricLabel": "HYPE LEVEL",
+  "watermark": "X @mujebolnedo",
+  "headline": "SIMULATED AI TAKES · FICTIONAL COMMENTARY",
   "headlines": [
-    { "startSec": 0.0, "endSec": 5.0, "text": "BEAT 01 · SMOKE ERUPTS AT CHECKPOINT" },
-    { "startSec": 5.0, "endSec": 9.5, "text": "BEAT 02 · ARMORED TRUCK & CROSSING" },
-    { "startSec": 9.5, "endSec": 14.0, "text": "BEAT 03 · PRONE COVER BEHIND BARRIERS" },
-    { "startSec": 14.0, "endSec": 18.0, "text": "BEAT 04 · 0:14 SNIPER OVERWATCH LOCK" }
+    { "startSec": 0.0, "endSec": 7.0, "text": "SIMULATED AI TAKES · WEATHER & BEACH VIBES" },
+    { "startSec": 7.0, "endSec": 14.0, "text": "SIMULATED AI TAKES · FITNESS & WATER LIFE" },
+    { "startSec": 14.0, "endSec": 21.0, "text": "SIMULATED AI TAKES · CULTURE & ENERGY" },
+    { "startSec": 21.0, "endSec": 28.0, "text": "SIMULATED AI TAKES · TAX & LIFESTYLE FLEX" },
+    { "startSec": 28.0, "endSec": 35.5, "text": "SIMULATED AI TAKES · REALITY CHECK TWIST" }
   ],
   "commentary": [
     {
       "name": "Astra 6.3",
-      "color": "#D97706",
+      "color": "#2563EB",
       "lines": [
-        { "startSec": 0.0, "endSec": 5.0, "action": "FLAG BLAST", "pct": 74, "text": "Thick smoke breaks sightlines across the barricade." },
-        { "startSec": 5.0, "endSec": 9.5, "action": "TRACK SQUAD", "pct": 88, "text": "Follows movement beside the armored truck through dust." },
-        { "startSec": 9.5, "endSec": 14.0, "action": "HOLD COVER", "pct": 79, "text": "Low prone cover keeps silhouettes tight behind concrete." },
-        { "startSec": 14.0, "endSec": 18.0, "action": "OVERWATCH", "pct": 93, "text": "Smooth scope settle and clean follow-through from ridge." }
+        { "startSec": 0.0, "endSec": 7.0, "action": "SKIP WINTER", "pct": 72, "text": "Ocean swims in January officially break my calendar." },
+        { "startSec": 7.0, "endSec": 14.0, "action": "PACK SHORTS", "pct": 79, "text": "Dolphins casually swim past your morning cardio route." },
+        { "startSec": 14.0, "endSec": 21.0, "action": "CAFFEINE UP", "pct": 85, "text": "Cuban coffee turns Tuesday into peak productivity." },
+        { "startSec": 21.0, "endSec": 28.0, "action": "NO STATE TAX", "pct": 94, "text": "Zero state income tax changes the spreadsheet fast." },
+        { "startSec": 28.0, "endSec": 35.5, "action": "CHECK RENT", "pct": 82, "text": "Then I opened Zillow and calmly closed my laptop." }
       ]
     },
     {
       "name": "Opus 5.6",
-      "color": "#2563EB",
+      "color": "#7C3AED",
       "lines": [
-        { "startSec": 0.0, "endSec": 5.0, "action": "MAP LANE", "pct": 68, "text": "First blast clears the open asphalt and forces cover." },
-        { "startSec": 5.0, "endSec": 9.5, "action": "ZOOM IN", "pct": 84, "text": "Calm horizontal sweep reads the full crossing lane." },
-        { "startSec": 9.5, "endSec": 14.0, "action": "READ ANGLE", "pct": 76, "text": "Patience holds the angle while dust hides the flank." },
-        { "startSec": 14.0, "endSec": 18.0, "action": "LOCK SHOT", "pct": 91, "text": "Steady breathing frames the sniper shot over the road." }
+        { "startSec": 0.0, "endSec": 7.0, "action": "SUN CHASE", "pct": 78, "text": "Every winter afternoon glows like endless mid-July." },
+        { "startSec": 7.0, "endSec": 14.0, "action": "GOLDEN HOUR", "pct": 86, "text": "Sunset grills and calm bays feel like movie scenes." },
+        { "startSec": 14.0, "endSec": 21.0, "action": "ART BASEL", "pct": 91, "text": "Color, rhythm, and Latin warmth on every block." },
+        { "startSec": 21.0, "endSec": 28.0, "action": "POOL DAY", "pct": 96, "text": "Rooftop palms turn ordinary errands into mini vacations." },
+        { "startSec": 28.0, "endSec": 35.5, "action": "HUMIDITY", "pct": 88, "text": "Even poetry melts at 92% humidity—still romantic though." }
       ]
     },
     {
       "name": "Grok",
       "color": "#059669",
       "lines": [
-        { "startSec": 0.0, "endSec": 5.0, "action": "BRACE", "pct": 81, "text": "Dust wall rises fast—every second counts on that road." },
-        { "startSec": 5.0, "endSec": 9.5, "action": "CALL RUSH", "pct": 94, "text": "Two runners sprint straight past the dark convoy." },
-        { "startSec": 9.5, "endSec": 14.0, "action": "STAY LOW", "pct": 82, "text": "Hugging the ground is the smartest move in crossfire." },
-        { "startSec": 14.0, "endSec": 18.0, "action": "HOLD FIRE", "pct": 90, "text": "Zero rush on the trigger—clean lock from above." }
+        { "startSec": 0.0, "endSec": 7.0, "action": "BOOK FLIGHT", "pct": 84, "text": "Volleyball in January while friends shovel snow. Iconic." },
+        { "startSec": 7.0, "endSec": 14.0, "action": "GYM CHECK", "pct": 90, "text": "Everyone here casually looks sponsored by protein powder." },
+        { "startSec": 14.0, "endSec": 21.0, "action": "SEND IT", "pct": 95, "text": "Tuesday night somehow thinks it's already Saturday." },
+        { "startSec": 21.0, "endSec": 28.0, "action": "BAHAMAS RUN", "pct": 98, "text": "Michelin dinner, 2am tacos, Bahamas before Monday." },
+        { "startSec": 28.0, "endSec": 35.5, "action": "I-95 PAIN", "pct": 92, "text": "Stuck on I-95 for an hour—still buying sunglasses." }
       ]
     },
     {
       "name": "DeepSeek",
       "color": "#DB2777",
       "lines": [
-        { "startSec": 0.0, "endSec": 5.0, "action": "SCAN RISK", "pct": 63, "text": "Wide convoy spread splits attention right at impact." },
-        { "startSec": 5.0, "endSec": 9.5, "action": "MEASURE", "pct": 85, "text": "Even pacing tracks the crossing between both trucks." },
-        { "startSec": 9.5, "endSec": 14.0, "action": "RESET", "pct": 72, "text": "Concrete barriers absorb the rush while angles reset." },
-        { "startSec": 14.0, "endSec": 18.0, "action": "RECOVER", "pct": 87, "text": "Minimal recoil recovery closes out the overwatch beat." }
+        { "startSec": 0.0, "endSec": 7.0, "action": "BUY SUNGLASSES", "pct": 66, "text": "No snow boots needed. Huge annual savings detected." },
+        { "startSec": 7.0, "endSec": 14.0, "action": "BOAT MATH", "pct": 71, "text": "Renting a friend with a boat beats owning one." },
+        { "startSec": 14.0, "endSec": 21.0, "action": "CAFECITO", "pct": 78, "text": "Tiny espresso costs three bucks and launches rockets." },
+        { "startSec": 21.0, "endSec": 28.0, "action": "AUDIT IT", "pct": 86, "text": "Tax savings vanish fast near beachfront parking meters." },
+        { "startSec": 28.0, "endSec": 35.5, "action": "REAL TALK", "pct": 79, "text": "Rent, humidity, traffic—somehow hype stays stubbornly high." }
       ]
     }
   ]

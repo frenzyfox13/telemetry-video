@@ -1,0 +1,152 @@
+{
+  "seriesLabel": "On the record",
+  "title": "Checking Trump's Cuba claims",
+  "clipBadge": "CLIP 01 / 01",
+  "handle": "X @mujebolnedo",
+  "sourceLabel": "Source: Briefing clip · 44.8s (original audio preserved)",
+  "disclaimer": "Frames and audio only. Face angles and sound levels cannot establish a lie.",
+  "tallyHeading": "CUBA CLAIMS",
+  "tallySubheading": "MENTIONS",
+  "categories": [
+    {
+      "id": "espionage",
+      "label": "Espionage & foreign base",
+      "color": "#C2410C",
+      "maxSlots": 3,
+      "hits": [
+        5.5,
+        9.5,
+        13.2
+      ]
+    },
+    {
+      "id": "funding",
+      "label": "Hostile funding",
+      "color": "#D97706",
+      "maxSlots": 3,
+      "hits": [
+        22.5,
+        26.5
+      ]
+    },
+    {
+      "id": "domestic",
+      "label": "Domestic claims (MN / BLM)",
+      "color": "#1D6F63",
+      "maxSlots": 3,
+      "hits": [
+        36.5,
+        40.8
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "startSec": 0.0,
+      "endSec": 11.8,
+      "pill": "ESPIONAGE CLAIM",
+      "banner": "90 miles & espionage",
+      "bannerColor": "#141413"
+    },
+    {
+      "startSec": 11.8,
+      "endSec": 18.2,
+      "pill": "FOREIGN BASE",
+      "banner": "Foreign telecom base",
+      "bannerColor": "#C2410C"
+    },
+    {
+      "startSec": 18.2,
+      "endSec": 34.4,
+      "pill": "FUNDING CLAIM",
+      "banner": "Sheltering & funding rivals",
+      "bannerColor": "#B45309"
+    },
+    {
+      "startSec": 34.4,
+      "endSec": 39.2,
+      "pill": "DOMESTIC CLAIM · 1",
+      "banner": "Minnesota claim",
+      "bannerColor": "#1D6F63"
+    },
+    {
+      "startSec": 39.2,
+      "endSec": 45.0,
+      "pill": "DOMESTIC CLAIM · 2",
+      "banner": "Black Lives Matter claim",
+      "bannerColor": "#991B1B"
+    }
+  ],
+  "captions": [
+    {
+      "startSec": 0.0,
+      "endSec": 3.5,
+      "speaker": "TRUMP",
+      "speakerColor": "#C2410C",
+      "text": "Cuba is just 90 miles off our shores…"
+    },
+    {
+      "startSec": 3.5,
+      "endSec": 7.8,
+      "speaker": "TRUMP",
+      "speakerColor": "#C2410C",
+      "text": "…used as a base for espionage…"
+    },
+    {
+      "startSec": 7.8,
+      "endSec": 11.8,
+      "speaker": "TRUMP",
+      "speakerColor": "#C2410C",
+      "text": "…and menacing activities by foreign powers."
+    },
+    {
+      "startSec": 11.8,
+      "endSec": 14.8,
+      "speaker": "TRUMP",
+      "speakerColor": "#C2410C",
+      "text": "For years, a base for foreign powers…"
+    },
+    {
+      "startSec": 14.8,
+      "endSec": 18.2,
+      "speaker": "TRUMP",
+      "speakerColor": "#C2410C",
+      "text": "…telecommunications of every kind."
+    },
+    {
+      "startSec": 18.2,
+      "endSec": 24.4,
+      "speaker": "TRUMP",
+      "speakerColor": "#B45309",
+      "text": "Spent decades sheltering our enemies…"
+    },
+    {
+      "startSec": 24.4,
+      "endSec": 29.8,
+      "speaker": "TRUMP",
+      "speakerColor": "#B45309",
+      "text": "…funding and fueling anti-American movements…"
+    },
+    {
+      "startSec": 29.8,
+      "endSec": 34.4,
+      "speaker": "TRUMP",
+      "speakerColor": "#B45309",
+      "text": "…in our own country and around the world."
+    },
+    {
+      "startSec": 34.4,
+      "endSec": 39.2,
+      "speaker": "TRUMP",
+      "speakerColor": "#1D6F63",
+      "text": "A lot of money in Minnesota stirring up trouble."
+    },
+    {
+      "startSec": 39.2,
+      "endSec": 45.0,
+      "speaker": "TRUMP",
+      "speakerColor": "#991B1B",
+      "text": "A lot of money on Black Lives Matter."
+    }
+  ]
+}

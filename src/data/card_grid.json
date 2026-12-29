@@ -1,147 +1,158 @@
 {
-  "title": "12 Essential AI Skills & GitHub Repos",
-  "subtitle": "Handpicked tools for video, automation, and crisp interface craft",
+  "title": "6 SaaS Marketing Channels — In The Right Order",
+  "subtitle": "Real startup numbers & rules from $0 to steady customers (views don't count)",
   "handle": "@mujebolnedo",
-  "framesPerCard": 30,
+  "framesPerCard": 60,
   "bgAudio": "",
   "rows": [
     {
-      "label": "VIDEO & MEDIA",
-      "accentColor": "#2563EB",
-      "installCommand": "npx create-video@latest --skills"
+      "label": "GO TO BUYERS",
+      "accentColor": "#D9381E",
+      "installCommand": "Order: warm messages → cold email → posts → launch → creators → ads"
     },
     {
-      "label": "AGENT FLOWS",
-      "accentColor": "#7C3AED",
-      "installCommand": "npx skills add remotion-dev/skills"
+      "label": "PULL THEM IN",
+      "accentColor": "#D9381E",
+      "installCommand": "Rule: turn real buyer questions into weekly stories for 90 days"
     },
     {
-      "label": "UI & DESIGN",
-      "accentColor": "#059669",
-      "installCommand": "npx shadcn@latest init"
+      "label": "PAY TO SCALE",
+      "accentColor": "#D9381E",
+      "installCommand": "Rule: pick one channel, give it 90 days, count demos & revenue"
     }
   ],
   "cards": [
     {
-      "id": "remotion",
+      "id": "outbound",
       "row": 0,
-      "name": "Remotion",
-      "tagline": "Programmatic React videos rendered frame by frame.",
-      "promptExample": "Make a 15s product launch reel",
-      "icon": "film",
-      "stars": "23k",
-      "repo": "remotion-dev/remotion"
-    },
-    {
-      "id": "mediapipe",
-      "row": 0,
-      "name": "MediaPipe",
-      "tagline": "Lightweight face, iris, hand, and pose tracking on CPU.",
-      "promptExample": "Track gaze and blink stability",
-      "icon": "eye",
-      "stars": "29k",
-      "repo": "google-ai-edge/mediapipe"
-    },
-    {
-      "id": "ffmpeg",
-      "row": 0,
-      "name": "FFmpeg",
-      "tagline": "Fast trimming, slow-motion, audio muxing, and encoding.",
-      "promptExample": "Trim 0:15 to 0:32 with AAC audio",
-      "icon": "wave",
-      "stars": "47k",
-      "repo": "FFmpeg/FFmpeg"
-    },
-    {
-      "id": "librosa",
-      "row": 0,
-      "name": "Librosa",
-      "tagline": "Vocal pitch detection and mel spectrograms in Python.",
-      "promptExample": "Plot pitch curve and breath pauses",
+      "name": "Outbound",
+      "tagline": "Message first with zero pitch—learn how buyers talk before selling.",
+      "promptExample": "Ask for 15 mins to listen",
       "icon": "mic",
-      "stars": "7.5k",
-      "repo": "librosa/librosa"
+      "stars": "30-50 won",
+      "repo": "Pylon case",
+      "installCommand": "pylon: 3 founders × 40 requests/day + warm intros → 30-50 clients"
     },
     {
-      "id": "supervision",
-      "row": 1,
-      "name": "Supervision",
-      "tagline": "Clean detection helpers, trackers, and annotators.",
-      "promptExample": "Follow player arcs with ByteTrack",
-      "icon": "compass",
-      "stars": "26k",
-      "repo": "roboflow/supervision"
-    },
-    {
-      "id": "playwright",
-      "row": 1,
-      "name": "Playwright",
-      "tagline": "Reliable browser checks, clicks, and visual snapshots.",
-      "promptExample": "Verify mobile layout at 390px",
-      "icon": "globe",
-      "stars": "70k",
-      "repo": "microsoft/playwright"
-    },
-    {
-      "id": "context7",
-      "row": 1,
-      "name": "Context7",
-      "tagline": "Fresh library docs pulled straight into your prompt.",
-      "promptExample": "Use latest Tailwind v4 config syntax",
-      "icon": "book",
-      "stars": "18k",
-      "repo": "upstash/context7"
-    },
-    {
-      "id": "opencv",
-      "row": 1,
-      "name": "OpenCV",
-      "tagline": "Frame cropping, zoomed eye details, and motion math.",
-      "promptExample": "Build a 3.0x smoothed eye crop",
+      "id": "first-100",
+      "row": 0,
+      "name": "First 100 List",
+      "tagline": "Research 1 real detail per company and give value before asking.",
+      "promptExample": "Top 20 silent? Send a cake",
       "icon": "target",
-      "stars": "81k",
-      "repo": "opencv/opencv"
+      "stars": "~240→1",
+      "repo": "Fabian / Clay",
+      "installCommand": "fabian: ~16 requests/day · clay: 100+ screen-share problem calls"
     },
     {
-      "id": "shadcn",
-      "row": 2,
-      "name": "shadcn/ui",
-      "tagline": "Accessible, customizable components you actually own.",
-      "promptExample": "Add a clean card grid dashboard",
-      "icon": "grid",
-      "stars": "83k",
-      "repo": "shadcn-ui/ui"
-    },
-    {
-      "id": "tailwind",
-      "row": 2,
-      "name": "Tailwind CSS",
-      "tagline": "Utility-first styling for fast, balanced editorial UI.",
-      "promptExample": "Soft #F8FAFC frame with crisp borders",
-      "icon": "sparkles",
-      "stars": "86k",
-      "repo": "tailwindlabs/tailwindcss"
-    },
-    {
-      "id": "lucide",
-      "row": 2,
-      "name": "Lucide Icons",
-      "tagline": "Crisp, consistent stroke icons for every card badge.",
-      "promptExample": "Pair each repo with a minimal icon",
-      "icon": "layers",
-      "stars": "14k",
-      "repo": "lucide-icons/lucide"
-    },
-    {
-      "id": "framer",
-      "row": 2,
-      "name": "Motion",
-      "tagline": "Tactile spring curves that make layouts feel alive.",
-      "promptExample": "Spring active card forward cleanly",
+      "id": "cold-email",
+      "row": 0,
+      "name": "Cold Email",
+      "tagline": "Sharp targeting beats blasting millions straight into spam folders.",
+      "promptExample": "50 exact-fit buyers at once",
       "icon": "bolt",
-      "stars": "27k",
-      "repo": "motiondivision/motion"
+      "stars": "64 demos",
+      "repo": "Origami vs Gojiberry",
+      "installCommand": "origami: 3,119 emails → 64 demos · gojiberry: 2.37M → 1/3,177 + 12 lawyer letters"
+    },
+    {
+      "id": "email-craft",
+      "row": 0,
+      "name": "Email Playbook",
+      "tagline": "5 short lines, no links, spare domain, max 50/day, 2 follow-ups.",
+      "promptExample": "Top 10? Record 2-min video",
+      "icon": "film",
+      "stars": "20-30%",
+      "repo": "Hunter / Command AI",
+      "installCommand": "hunter (31M): 3.3% → 6.8% w/ 2 follow-ups · command ai: ~200 video emails"
+    },
+    {
+      "id": "organic-posts",
+      "row": 1,
+      "name": "Organic Posts",
+      "tagline": "Write down the last 10 call questions—those are your first 10 posts.",
+      "promptExample": "X for founders, LI for B2B",
+      "icon": "book",
+      "stars": "300k views",
+      "repo": "Marty · Pylon",
+      "installCommand": "sunday batch: 1 sitting/week · 3 quiet months (<5 likes) → breakout story"
+    },
+    {
+      "id": "engage-loop",
+      "row": 1,
+      "name": "Like → DM",
+      "tagline": "Reply to every comment, then message ideal buyers who liked it.",
+      "promptExample": "Posts refill your 100 list",
+      "icon": "globe",
+      "stars": "1/3 deals",
+      "repo": "Inbound engine",
+      "installCommand": "daily habit: reply to comments + evening DM to matching likers"
+    },
+    {
+      "id": "launch-video",
+      "row": 1,
+      "name": "Launch Videos",
+      "tagline": "Compress the whole pitch into 3 honest words people repeat back.",
+      "promptExample": "It's ___ for ___ (<60s)",
+      "icon": "film",
+      "stars": "$1M+ ARR",
+      "repo": "Fastlane case",
+      "installCommand": "film 3 hooks · answer the meanest comment · only claim what's true"
+    },
+    {
+      "id": "launch-math",
+      "row": 1,
+      "name": "Views ≠ Clients",
+      "tagline": "Big launch spikes fade—test your one-liner weeks before go-live.",
+      "promptExample": "Spend time on step 1",
+      "icon": "wave",
+      "stars": "~9 clients",
+      "repo": "Concentrate AI",
+      "installCommand": "concentrate ai: $16,752 spend → 1.1M views → ~9 new customers"
+    },
+    {
+      "id": "low-ticket-ugc",
+      "row": 2,
+      "name": "Volume UGC",
+      "tagline": "Under $50/mo? Flood daily simple clips from small creators.",
+      "promptExample": "Pay 30% revenue share",
+      "icon": "layers",
+      "stars": "$1M / 90d",
+      "repo": "Submagic case",
+      "installCommand": "submagic: 1,000 DMs → ~50 TikTok creators posting daily (30% share)"
+    },
+    {
+      "id": "b2b-voices",
+      "row": 2,
+      "name": "Trusted Voices",
+      "tagline": "$300+/mo? Pay 7 niche voices buyers already follow & trust.",
+      "promptExample": "Check your own customers first",
+      "icon": "eye",
+      "stars": "45 demos",
+      "repo": "Vector case",
+      "installCommand": "vector: 7 LI voices (~13k avg, 3 customers) · $12k → ~$267/demo"
+    },
+    {
+      "id": "paid-ads",
+      "row": 2,
+      "name": "Paid Ads Last",
+      "tagline": "Ads are a volume knob—only amplify posts that already convert.",
+      "promptExample": "Target ready-to-buy intent",
+      "icon": "sparkles",
+      "stars": ">$150k/mo",
+      "repo": "Gojiberry / RB2B / Toggl",
+      "installCommand": "rb2b paused ads ($22 free signup) · toggl: half spend, 2× big deals"
+    },
+    {
+      "id": "week-one",
+      "row": 2,
+      "name": "Week-One Plan",
+      "tagline": "Know deal math, prep sales follow-up, and commit for 90 days.",
+      "promptExample": "Ask: How did you find us?",
+      "icon": "grid",
+      "stars": "90 days",
+      "repo": "Bland AI lesson",
+      "installCommand": "pick 1 channel · leave 5 alone · math: LTV × close rate = max demo cost"
     }
   ]
 }
-

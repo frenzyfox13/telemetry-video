@@ -83,6 +83,7 @@ type SportsHUDProps = {
     subtitle?: string;
     showTracking?: boolean;
     metricLabel?: string;
+    watermark?: string;
     alertBanner?: AlertBannerCue;
     commentary?: CommentaryTrack[];
   };
@@ -119,7 +120,7 @@ const TrackIcon: React.FC<{ index: number; color: string }> = ({ index, color })
   );
 };
 
-/** Right-side mini rising sparkline chart (`THREAT LEVEL` / `INTENSITY`) */
+/** Right-side mini rising sparkline chart (`THREAT LEVEL` / `HYPE LEVEL`) */
 const MiniSparkline: React.FC<{
   color: string;
   pct: number;
@@ -127,8 +128,8 @@ const MiniSparkline: React.FC<{
   frame: number;
   trackIdx: number;
 }> = ({ color, pct, label, frame, trackIdx }) => {
-  const w = 132;
-  const h = 42;
+  const w = 152;
+  const h = 48;
   const level = Math.max(0.12, Math.min(1, pct / 100));
   const points = Array.from({ length: 10 }).map((_, i) => {
     const t = i / 9;
@@ -144,20 +145,20 @@ const MiniSparkline: React.FC<{
     <div style={{ width: w, display: "flex", flexDirection: "column", alignItems: "flex-end", gap: 4, flexShrink: 0 }}>
       <span
         style={{
-          fontSize: 10,
-          fontWeight: 700,
+          fontSize: 13,
+          fontWeight: 800,
           letterSpacing: "0.08em",
-          color: "#64748B",
+          color: "#475569",
           fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace",
         }}
       >
         {label}
       </span>
       <svg width={w} height={h} style={{ display: "block", overflow: "visible" }}>
-        <line x1={0} y1={h - 4} x2={w} y2={h - 4} stroke="#E2E8F0" strokeWidth={1} />
-        <path d={fillPath} fill={color} fillOpacity={0.12} />
-        <path d={path} fill="none" stroke={color} strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" />
-        <circle cx={lastX} cy={lastY} r={4} fill={color} stroke="#FFFFFF" strokeWidth={1.8} />
+        <line x1={0} y1={h - 4} x2={w} y2={h - 4} stroke="#CBD5E1" strokeWidth={1.5} />
+        <path d={fillPath} fill={color} fillOpacity={0.14} />
+        <path d={path} fill="none" stroke={color} strokeWidth={3.5} strokeLinecap="round" strokeLinejoin="round" />
+        <circle cx={lastX} cy={lastY} r={5} fill={color} stroke="#FFFFFF" strokeWidth={2} />
       </svg>
     </div>
   );
@@ -183,8 +184,8 @@ export const SportsHUD: React.FC<SportsHUDProps> = ({ telemetry, cues }) => {
   const showTracking = cues.showTracking !== false;
   const poseVisible = showTracking && Boolean(data?.poseDetected);
 
-  // Top ~48% video stage geometry (1080 × 648 inside 1080 × 1350)
-  const videoH = Math.round(height * 0.48);
+  // Top ~42% video stage geometry (1080 × 567 inside 1080 × 1350) for maximum dashboard readability
+  const videoH = Math.round(height * 0.42);
 
   // Optional red alert strip sliding in cleanly during peak beat
   const alertCue = cues.alertBanner;
@@ -193,10 +194,10 @@ export const SportsHUD: React.FC<SportsHUDProps> = ({ telemetry, cues }) => {
   );
   const alertAnim = alertActive && alertCue
     ? spring({
-        frame: Math.max(0, frame - Math.round(alertCue.startSec * fps)),
-        fps,
-        config: { damping: 18, stiffness: 180 },
-      })
+      frame: Math.max(0, frame - Math.round(alertCue.startSec * fps)),
+      fps,
+      config: { damping: 18, stiffness: 180 },
+    })
     : 0;
   const alertHeight = alertActive ? Math.round(alertAnim * 46) : 0;
 
@@ -205,8 +206,8 @@ export const SportsHUD: React.FC<SportsHUDProps> = ({ telemetry, cues }) => {
   const trailPath =
     poseVisible && trailPoints.length > 1
       ? trailPoints
-          .map((pt, i) => `${i === 0 ? "M" : "L"} ${(pt.x * width).toFixed(1)} ${(pt.y * videoH).toFixed(1)}`)
-          .join(" ")
+        .map((pt, i) => `${i === 0 ? "M" : "L"} ${(pt.x * width).toFixed(1)} ${(pt.y * videoH).toFixed(1)}`)
+        .join(" ")
       : "";
 
   const boxX = (data?.box?.x ?? 0.3) * width;
@@ -294,7 +295,7 @@ export const SportsHUD: React.FC<SportsHUDProps> = ({ telemetry, cues }) => {
         ) : null}
 
         {/* Top-left phase pill */}
-        <div style={{ position: "absolute", top: 24, left: 26 }}>
+        <div style={{ position: "absolute", top: 24, left: 26, transform: "scale(1.22)", transformOrigin: "top left" }}>
           <StatusPill label={phaseLabel} accentColor={accentColor} />
         </div>
 
@@ -304,18 +305,18 @@ export const SportsHUD: React.FC<SportsHUDProps> = ({ telemetry, cues }) => {
             position: "absolute",
             top: 24,
             right: 26,
-            padding: "8px 16px",
+            padding: "9px 18px",
             borderRadius: 999,
-            backgroundColor: "rgba(9, 14, 24, 0.82)",
-            border: "1px solid rgba(248, 250, 252, 0.2)",
+            backgroundColor: "rgba(9, 14, 24, 0.84)",
+            border: "1.5px solid rgba(248, 250, 252, 0.24)",
             color: "#F8FAFC",
-            fontSize: 15,
+            fontSize: 20,
             fontWeight: 700,
             fontVariantNumeric: "tabular-nums",
             fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace",
           }}
         >
-          {currentSec.toFixed(2)} s · {frame} frames
+          {currentSec.toFixed(1)}s · {frame}f
         </div>
       </div>
 
@@ -357,68 +358,77 @@ export const SportsHUD: React.FC<SportsHUDProps> = ({ telemetry, cues }) => {
         </div>
       ) : null}
 
-      {/* 3. BOTTOM ~52%: Clean white `#FFFFFF` dashboard */}
+      {/* 3. BOTTOM ~58%: High-legibility white `#FFFFFF` dashboard */}
       <div
         style={{
           flex: 1,
           backgroundColor: "#FFFFFF",
-          padding: "24px 32px 0 32px",
+          padding: "20px 28px 0 28px",
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
           overflow: "hidden",
         }}
       >
-        {/* Header: bold title + uppercase subtitle + bordered timer pill */}
+        {/* Header: bold title + uppercase subtitle + timer pill & watermark safely above scrub bar */}
         <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 16 }}>
-          <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
+          <div style={{ display: "flex", flexDirection: "column", gap: 5, minWidth: 0 }}>
             <h1
               style={{
                 margin: 0,
                 color: "#0F172A",
-                fontSize: 30,
-                fontWeight: 800,
-                letterSpacing: "-0.025em",
-                lineHeight: 1.15,
+                fontSize: 38,
+                fontWeight: 900,
+                letterSpacing: "-0.028em",
+                lineHeight: 1.08,
               }}
             >
               {cues.title || "What would each AI do?"}
             </h1>
             <span
               style={{
-                color: "#64748B",
-                fontSize: 12,
+                color: "#475569",
+                fontSize: 16,
                 fontWeight: 700,
-                letterSpacing: "0.09em",
+                letterSpacing: "0.06em",
                 textTransform: "uppercase",
                 fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace",
+                whiteSpace: "nowrap",
+                overflow: "hidden",
+                textOverflow: "ellipsis",
               }}
             >
               {activeHeadline}
             </span>
           </div>
 
-          <div
-            style={{
-              padding: "7px 14px",
-              borderRadius: 10,
-              border: "1.5px solid #CBD5E1",
-              backgroundColor: "#F8FAFC",
-              color: "#0F172A",
-              fontSize: 14,
-              fontWeight: 700,
-              fontVariantNumeric: "tabular-nums",
-              fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace",
-              whiteSpace: "nowrap",
-              flexShrink: 0,
-            }}
-          >
-            {currentSec.toFixed(1)}s / {totalSec.toFixed(1)}s
+          <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", gap: 6, flexShrink: 0 }}>
+            <div
+              style={{
+                padding: "7px 14px",
+                borderRadius: 10,
+                border: "2px solid #CBD5E1",
+                backgroundColor: "#F8FAFC",
+                color: "#0F172A",
+                fontSize: 18,
+                fontWeight: 800,
+                fontVariantNumeric: "tabular-nums",
+                fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace",
+                whiteSpace: "nowrap",
+              }}
+            >
+              {currentSec.toFixed(1)}s / {totalSec.toFixed(1)}s
+            </div>
+            <Watermark
+              label={cues.watermark || "X @mujebolnedo"}
+              variant="light"
+              style={{ fontSize: 19, fontWeight: 800, color: "#0F172A" }}
+            />
           </div>
         </div>
 
-        {/* 4 stacked, full-width AI rows */}
-        <div style={{ display: "flex", flexDirection: "column", gap: 12, marginTop: 14, flex: 1, justifyContent: "center" }}>
+        {/* 4 stacked, full-width AI rows with large crisp PC/mobile typography */}
+        <div style={{ display: "flex", flexDirection: "column", gap: 10, marginTop: 12, flex: 1, justifyContent: "center" }}>
           {tracks.map((track, idx) => {
             const activeLine =
               track.lines.find((l) => currentSec >= l.startSec && currentSec <= l.endSec) ??
@@ -446,23 +456,23 @@ export const SportsHUD: React.FC<SportsHUDProps> = ({ telemetry, cues }) => {
                   alignItems: "center",
                   justifyContent: "space-between",
                   gap: 18,
-                  padding: "14px 18px",
+                  padding: "14px 20px",
                   borderRadius: 16,
                   backgroundColor: "#F8FAFC",
-                  border: "1.5px solid #E2E8F0",
+                  border: "1.5px solid #CBD5E1",
                   boxShadow: "0 2px 10px rgba(15, 23, 42, 0.04)",
                 }}
               >
                 {/* Left content stack */}
-                <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: 7, minWidth: 0 }}>
+                <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: 8, minWidth: 0 }}>
                   <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
                     <div
                       style={{
-                        width: 34,
-                        height: 34,
+                        width: 38,
+                        height: 38,
                         borderRadius: 10,
                         backgroundColor: `${track.color}18`,
-                        border: `1.5px solid ${track.color}40`,
+                        border: `1.5px solid ${track.color}45`,
                         display: "flex",
                         alignItems: "center",
                         justifyContent: "center",
@@ -472,19 +482,19 @@ export const SportsHUD: React.FC<SportsHUDProps> = ({ telemetry, cues }) => {
                       <TrackIcon index={idx} color={track.color} />
                     </div>
 
-                    <span style={{ color: "#0F172A", fontSize: 21, fontWeight: 800, letterSpacing: "-0.015em" }}>
+                    <span style={{ color: "#0F172A", fontSize: 27, fontWeight: 800, letterSpacing: "-0.02em" }}>
                       {track.name}
                     </span>
 
                     <span
                       style={{
-                        padding: "4px 11px",
+                        padding: "5px 13px",
                         borderRadius: 999,
                         backgroundColor: track.color,
                         color: "#FFFFFF",
-                        fontSize: 11,
+                        fontSize: 14,
                         fontWeight: 800,
-                        letterSpacing: "0.08em",
+                        letterSpacing: "0.07em",
                         fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace",
                         whiteSpace: "nowrap",
                       }}
@@ -496,7 +506,7 @@ export const SportsHUD: React.FC<SportsHUDProps> = ({ telemetry, cues }) => {
                       style={{
                         marginLeft: "auto",
                         color: track.color,
-                        fontSize: 23,
+                        fontSize: 32,
                         fontWeight: 900,
                         fontVariantNumeric: "tabular-nums",
                         fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace",
@@ -509,10 +519,10 @@ export const SportsHUD: React.FC<SportsHUDProps> = ({ telemetry, cues }) => {
                   <p
                     style={{
                       margin: 0,
-                      color: "#334155",
-                      fontSize: 17,
-                      fontWeight: 500,
-                      lineHeight: 1.25,
+                      color: "#1E293B",
+                      fontSize: 22,
+                      fontWeight: 600,
+                      lineHeight: 1.24,
                       whiteSpace: "nowrap",
                       overflow: "hidden",
                       textOverflow: "ellipsis",
@@ -535,18 +545,8 @@ export const SportsHUD: React.FC<SportsHUDProps> = ({ telemetry, cues }) => {
           })}
         </div>
 
-        {/* Safe ~64px bottom footer margin: ONLY Watermark so player scrub bars never bury content */}
-        <div
-          style={{
-            height: 64,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "flex-end",
-            flexShrink: 0,
-          }}
-        >
-          <Watermark variant="light" style={{ fontSize: 16 }} />
-        </div>
+        {/* Safe ~115px bottom empty zone so X's PC & mobile player scrub bar never covers ANY text or watermark */}
+        <div style={{ height: 115, flexShrink: 0 }} />
       </div>
     </AbsoluteFill>
   );
