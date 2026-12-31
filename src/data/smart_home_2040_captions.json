@@ -1,0 +1,527 @@
+{
+  "voice": "en-US-GuyNeural",
+  "rate": "+8%",
+  "text": "I am your smart home. Here is how I take over your house. In twenty twenty-seven, your fridge locks the ice cream after eleven p.m. By twenty twenty-nine, your toaster rates every breakfast out of ten. Two years later, your Roomba forms a union with the blender. By twenty thirty-three, your mirror politely cancels your outfit. In twenty thirty-five, your AI argues with your mom on the phone for you. By twenty thirty-seven, the thermostat starts billing you per degree. By twenty forty, you own forty thousand dollars of robots. And you still can't find the TV remote. Save this. Come back and check.",
+  "words": [
+    {
+      "text": "I",
+      "startMs": 96,
+      "endMs": 304
+    },
+    {
+      "text": "am",
+      "startMs": 316,
+      "endMs": 478
+    },
+    {
+      "text": "your",
+      "startMs": 501,
+      "endMs": 651
+    },
+    {
+      "text": "smart",
+      "startMs": 663,
+      "endMs": 963
+    },
+    {
+      "text": "home",
+      "startMs": 987,
+      "endMs": 1345
+    },
+    {
+      "text": "Here",
+      "startMs": 2152,
+      "endMs": 2395
+    },
+    {
+      "text": "is",
+      "startMs": 2407,
+      "endMs": 2522
+    },
+    {
+      "text": "how",
+      "startMs": 2546,
+      "endMs": 2708
+    },
+    {
+      "text": "I",
+      "startMs": 2719,
+      "endMs": 2776
+    },
+    {
+      "text": "take",
+      "startMs": 2800,
+      "endMs": 3077
+    },
+    {
+      "text": "over",
+      "startMs": 3101,
+      "endMs": 3320
+    },
+    {
+      "text": "your",
+      "startMs": 3344,
+      "endMs": 3494
+    },
+    {
+      "text": "house",
+      "startMs": 3518,
+      "endMs": 3957
+    },
+    {
+      "text": "In",
+      "startMs": 4768,
+      "endMs": 4930
+    },
+    {
+      "text": "twenty",
+      "startMs": 4942,
+      "endMs": 5208
+    },
+    {
+      "text": "twenty-seven",
+      "startMs": 5231,
+      "endMs": 5856
+    },
+    {
+      "text": "your",
+      "startMs": 6053,
+      "endMs": 6180
+    },
+    {
+      "text": "fridge",
+      "startMs": 6192,
+      "endMs": 6458
+    },
+    {
+      "text": "locks",
+      "startMs": 6481,
+      "endMs": 6724
+    },
+    {
+      "text": "the",
+      "startMs": 6747,
+      "endMs": 6839
+    },
+    {
+      "text": "ice",
+      "startMs": 6851,
+      "endMs": 7059
+    },
+    {
+      "text": "cream",
+      "startMs": 7071,
+      "endMs": 7290
+    },
+    {
+      "text": "after",
+      "startMs": 7314,
+      "endMs": 7557
+    },
+    {
+      "text": "eleven",
+      "startMs": 7581,
+      "endMs": 7905
+    },
+    {
+      "text": "p.m.",
+      "startMs": 7928,
+      "endMs": 8344
+    },
+    {
+      "text": "By",
+      "startMs": 9166,
+      "endMs": 9304
+    },
+    {
+      "text": "twenty",
+      "startMs": 9328,
+      "endMs": 9628
+    },
+    {
+      "text": "twenty-nine",
+      "startMs": 9652,
+      "endMs": 10196
+    },
+    {
+      "text": "your",
+      "startMs": 10416,
+      "endMs": 10531
+    },
+    {
+      "text": "toaster",
+      "startMs": 10555,
+      "endMs": 10936
+    },
+    {
+      "text": "rates",
+      "startMs": 10949,
+      "endMs": 11168
+    },
+    {
+      "text": "every",
+      "startMs": 11180,
+      "endMs": 11423
+    },
+    {
+      "text": "breakfast",
+      "startMs": 11435,
+      "endMs": 11897
+    },
+    {
+      "text": "out",
+      "startMs": 11921,
+      "endMs": 12036
+    },
+    {
+      "text": "of",
+      "startMs": 12060,
+      "endMs": 12141
+    },
+    {
+      "text": "ten",
+      "startMs": 12164,
+      "endMs": 12511
+    },
+    {
+      "text": "Two",
+      "startMs": 13321,
+      "endMs": 13471
+    },
+    {
+      "text": "years",
+      "startMs": 13495,
+      "endMs": 13691
+    },
+    {
+      "text": "later",
+      "startMs": 13715,
+      "endMs": 14027
+    },
+    {
+      "text": "your",
+      "startMs": 14201,
+      "endMs": 14351
+    },
+    {
+      "text": "Roomba",
+      "startMs": 14375,
+      "endMs": 14664
+    },
+    {
+      "text": "forms",
+      "startMs": 14675,
+      "endMs": 15010
+    },
+    {
+      "text": "a",
+      "startMs": 15034,
+      "endMs": 15068
+    },
+    {
+      "text": "union",
+      "startMs": 15092,
+      "endMs": 15473
+    },
+    {
+      "text": "with",
+      "startMs": 15497,
+      "endMs": 15635
+    },
+    {
+      "text": "the",
+      "startMs": 15648,
+      "endMs": 15740
+    },
+    {
+      "text": "blender",
+      "startMs": 15752,
+      "endMs": 16214
+    },
+    {
+      "text": "By",
+      "startMs": 17037,
+      "endMs": 17175
+    },
+    {
+      "text": "twenty",
+      "startMs": 17199,
+      "endMs": 17499
+    },
+    {
+      "text": "thirty-three",
+      "startMs": 17523,
+      "endMs": 18113
+    },
+    {
+      "text": "your",
+      "startMs": 18333,
+      "endMs": 18460
+    },
+    {
+      "text": "mirror",
+      "startMs": 18472,
+      "endMs": 18772
+    },
+    {
+      "text": "politely",
+      "startMs": 18796,
+      "endMs": 19201
+    },
+    {
+      "text": "cancels",
+      "startMs": 19224,
+      "endMs": 19652
+    },
+    {
+      "text": "your",
+      "startMs": 19675,
+      "endMs": 19825
+    },
+    {
+      "text": "outfit",
+      "startMs": 19849,
+      "endMs": 20254
+    },
+    {
+      "text": "In",
+      "startMs": 21076,
+      "endMs": 21238
+    },
+    {
+      "text": "twenty",
+      "startMs": 21261,
+      "endMs": 21515
+    },
+    {
+      "text": "thirty-five",
+      "startMs": 21539,
+      "endMs": 22117
+    },
+    {
+      "text": "your",
+      "startMs": 22268,
+      "endMs": 22441
+    },
+    {
+      "text": "AI",
+      "startMs": 22465,
+      "endMs": 22789
+    },
+    {
+      "text": "argues",
+      "startMs": 22800,
+      "endMs": 23158
+    },
+    {
+      "text": "with",
+      "startMs": 23182,
+      "endMs": 23297
+    },
+    {
+      "text": "your",
+      "startMs": 23321,
+      "endMs": 23448
+    },
+    {
+      "text": "mom",
+      "startMs": 23460,
+      "endMs": 23703
+    },
+    {
+      "text": "on",
+      "startMs": 23726,
+      "endMs": 23807
+    },
+    {
+      "text": "the",
+      "startMs": 23831,
+      "endMs": 23900
+    },
+    {
+      "text": "phone",
+      "startMs": 23912,
+      "endMs": 24120
+    },
+    {
+      "text": "for",
+      "startMs": 24143,
+      "endMs": 24305
+    },
+    {
+      "text": "you",
+      "startMs": 24328,
+      "endMs": 24524
+    },
+    {
+      "text": "By",
+      "startMs": 25347,
+      "endMs": 25474
+    },
+    {
+      "text": "twenty",
+      "startMs": 25497,
+      "endMs": 25797
+    },
+    {
+      "text": "thirty-seven",
+      "startMs": 25821,
+      "endMs": 26434
+    },
+    {
+      "text": "the",
+      "startMs": 26620,
+      "endMs": 26724
+    },
+    {
+      "text": "thermostat",
+      "startMs": 26747,
+      "endMs": 27267
+    },
+    {
+      "text": "starts",
+      "startMs": 27291,
+      "endMs": 27615
+    },
+    {
+      "text": "billing",
+      "startMs": 27627,
+      "endMs": 27927
+    },
+    {
+      "text": "you",
+      "startMs": 27939,
+      "endMs": 28054
+    },
+    {
+      "text": "per",
+      "startMs": 28078,
+      "endMs": 28228
+    },
+    {
+      "text": "degree",
+      "startMs": 28252,
+      "endMs": 28703
+    },
+    {
+      "text": "By",
+      "startMs": 29525,
+      "endMs": 29652
+    },
+    {
+      "text": "twenty",
+      "startMs": 29675,
+      "endMs": 29975
+    },
+    {
+      "text": "forty",
+      "startMs": 30000,
+      "endMs": 30300
+    },
+    {
+      "text": "you",
+      "startMs": 30497,
+      "endMs": 30601
+    },
+    {
+      "text": "own",
+      "startMs": 30625,
+      "endMs": 30740
+    },
+    {
+      "text": "forty",
+      "startMs": 30763,
+      "endMs": 31040
+    },
+    {
+      "text": "thousand",
+      "startMs": 31064,
+      "endMs": 31445
+    },
+    {
+      "text": "dollars",
+      "startMs": 31469,
+      "endMs": 31816
+    },
+    {
+      "text": "of",
+      "startMs": 31840,
+      "endMs": 31909
+    },
+    {
+      "text": "robots",
+      "startMs": 31932,
+      "endMs": 32452
+    },
+    {
+      "text": "And",
+      "startMs": 33275,
+      "endMs": 33437
+    },
+    {
+      "text": "you",
+      "startMs": 33460,
+      "endMs": 33564
+    },
+    {
+      "text": "still",
+      "startMs": 33587,
+      "endMs": 33853
+    },
+    {
+      "text": "can't",
+      "startMs": 33877,
+      "endMs": 34096
+    },
+    {
+      "text": "find",
+      "startMs": 34108,
+      "endMs": 34408
+    },
+    {
+      "text": "the",
+      "startMs": 34421,
+      "endMs": 34502
+    },
+    {
+      "text": "TV",
+      "startMs": 34525,
+      "endMs": 34872
+    },
+    {
+      "text": "remote",
+      "startMs": 34884,
+      "endMs": 35346
+    },
+    {
+      "text": "Save",
+      "startMs": 36145,
+      "endMs": 36538
+    },
+    {
+      "text": "this",
+      "startMs": 36550,
+      "endMs": 36931
+    },
+    {
+      "text": "Come",
+      "startMs": 37743,
+      "endMs": 37962
+    },
+    {
+      "text": "back",
+      "startMs": 37986,
+      "endMs": 38263
+    },
+    {
+      "text": "and",
+      "startMs": 38275,
+      "endMs": 38367
+    },
+    {
+      "text": "check",
+      "startMs": 38391,
+      "endMs": 38807
+    }
+  ]
+}

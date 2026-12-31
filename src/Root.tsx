@@ -17,6 +17,8 @@ import "./index.css";
 import React from "react";
 import { Composition } from "remotion";
 import type { CuesData, GazeTelemetryData, TelemetryData } from "./components/TelemetryTypes";
+import broadcastForecastRaw from "./data/broadcast_forecast.json";
+import smartHomeCaptionsRaw from "./data/smart_home_2040_captions.json";
 import cardGridRaw from "./data/card_grid.json";
 import cuesRaw from "./data/cues.json";
 import newsMapRaw from "./data/news_map.json";
@@ -24,10 +26,18 @@ import onTheRecordCuesRaw from "./data/on_the_record_cues.json";
 import onTheRecordRaw from "./data/on_the_record.json";
 import predictionsRaw from "./data/predictions.json";
 import telemetryRaw from "./data/telemetry.json";
+import {
+  BroadcastForecastHUD,
+  type BroadcastForecastData,
+  type CaptionWord,
+} from "./templates/BroadcastForecastHUD";
 import { CardGridShowcase, type CardGridData } from "./templates/CardGridShowcase";
 import { FaceAudioHUD } from "./templates/FaceAudioHUD";
 import { GazeHUD } from "./templates/GazeHUD";
 import { NewsMapHUD, type NewsMapData } from "./templates/NewsMapHUD";
+import { NewYearGlowHUD } from "./templates/NewYearGlowHUD";
+import { NewYearParty20sHUD } from "./templates/NewYearParty20sHUD";
+import { NewYearSkylineHUD } from "./templates/NewYearSkylineHUD";
 import {
   OnTheRecordHUD,
   type OnTheRecordCues,
@@ -42,6 +52,12 @@ const newsMapDuration =
   (newsMapData.scene1Frames ?? 225) +
   (newsMapData.scene2Frames ?? 225) +
   (newsMapData.scene3Frames ?? 150);
+const broadcastForecastData = broadcastForecastRaw as BroadcastForecastData;
+const smartHomeWords = ((smartHomeCaptionsRaw as { words?: CaptionWord[] }).words ?? []) as CaptionWord[];
+const broadcastForecastDuration = Math.max(
+  30,
+  Math.round((broadcastForecastData.totalDurationSec ?? 41.2) * 30)
+);
 const cardGridData = cardGridRaw as CardGridData;
 const cardGridDuration = Math.max(
   30,
@@ -138,6 +154,42 @@ export const RemotionRoot: React.FC = () => {
         height={720}
         defaultProps={{
           data: newsMapData,
+        }}
+      />
+      <Composition
+        id="NewYearGlowHUD"
+        component={NewYearGlowHUD}
+        durationInFrames={300}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="NewYearSkylineHUD"
+        component={NewYearSkylineHUD}
+        durationInFrames={240}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="NewYearParty20sHUD"
+        component={NewYearParty20sHUD}
+        durationInFrames={600}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="BroadcastForecastHUD"
+        component={BroadcastForecastHUD}
+        durationInFrames={broadcastForecastDuration}
+        fps={30}
+        width={1920}
+        height={1080}
+        defaultProps={{
+          data: broadcastForecastData,
+          words: smartHomeWords,
         }}
       />
       <Composition
