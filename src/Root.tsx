@@ -32,12 +32,15 @@ import {
   type CaptionWord,
 } from "./templates/BroadcastForecastHUD";
 import { CardGridShowcase, type CardGridData } from "./templates/CardGridShowcase";
+import { ClaudeHeistHUD } from "./templates/ClaudeHeistHUD";
 import { FaceAudioHUD } from "./templates/FaceAudioHUD";
 import { GazeHUD } from "./templates/GazeHUD";
 import { NewsMapHUD, type NewsMapData } from "./templates/NewsMapHUD";
 import { NewYearGlowHUD } from "./templates/NewYearGlowHUD";
+import { NewYearLikeCompareHUD } from "./templates/NewYearLikeCompareHUD";
 import { NewYearParty20sHUD } from "./templates/NewYearParty20sHUD";
 import { NewYearSkylineHUD } from "./templates/NewYearSkylineHUD";
+import { XRecap2026HUD } from "./templates/XRecap2026HUD";
 import {
   OnTheRecordHUD,
   type OnTheRecordCues,
@@ -176,6 +179,30 @@ export const RemotionRoot: React.FC = () => {
         id="NewYearParty20sHUD"
         component={NewYearParty20sHUD}
         durationInFrames={600}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="NewYearLikeCompareHUD"
+        component={NewYearLikeCompareHUD}
+        durationInFrames={300}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="XRecap2026HUD"
+        component={XRecap2026HUD}
+        durationInFrames={900}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="ClaudeHeistHUD"
+        component={ClaudeHeistHUD}
+        durationInFrames={750}
         fps={30}
         width={1920}
         height={1080}
